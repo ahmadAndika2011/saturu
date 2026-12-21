@@ -1,0 +1,101 @@
+question,topic
+A gym charges a $50 joining fee and $20 per month. Sam has paid $230 in total. How many months has he been a member?,Linear equations
+What value of n makes 6n − 11 = 2n + 9 true?,Linear equations
+Twice a number decreased by 7 equals 25. Find the number.,Linear equations
+solve 3(2 − y) = 4y − 15,Linear equations
+Ella is 4 years older than her brother. The sum of their ages is 30. How old is her brother?,Linear equations
+"If x/4 + 3 = 10, what is x?",Linear equations
+A candle burns down 1.5 cm every hour. It started at 24 cm. After how many hours will it be exactly 15 cm tall?,Linear equations
+"An elevator can carry at most 1,200 pounds. A worker weighing 180 pounds is riding with boxes that weigh 60 pounds each. What is the greatest number of boxes he can bring?",Linear inequalities
+Solve the inequality 5 − 2x < 17.,Linear inequalities
+A student has scored 82 and 75 on two tests and needs a total of at least 240 points after the third test. What is the lowest score needed on the third test?,Linear inequalities
+"Which value of a is NOT a solution to 4a + 1 ≥ 13: 2, 3, 4, or 5?",Linear inequalities
+the temperature T must stay between 18 and 25 degrees inclusive. write this as an inequality,Linear inequalities
+"A delivery van can carry less than 2,000 kg. If each crate is 85 kg, what is the maximum number of crates?",Linear inequalities
+Find all integers m such that −2 < m − 3 ≤ 1.,Linear inequalities
+A coin jar has only nickels and dimes: 40 coins worth $2.90 altogether. How many dimes are in the jar?,Systems of equations
+"If 4a − b = 10 and 2a + b = 8, what is the value of a?",Systems of equations
+A boat travels 24 miles downstream in 2 hours and the same distance upstream in 3 hours. What is the speed of the current?,Systems of equations
+The difference of two numbers is 6 and their sum is 50. What is the smaller number?,Systems of equations
+How many solutions does the system y = 3x − 2 and 6x − 2y = 4 have?,Systems of equations
+"Solve the pair x + y = 12, x − 3y = 0.",Systems of equations
+"Large boxes hold 8 books and small boxes hold 5 books. Using 11 boxes, a librarian packs 73 books. How many large boxes were used?",Systems of equations
+"Find the slope of the line through (5, 2) and (−3, 6).",Slope and lines
+"Write an equation of the line with slope −3 that passes through (2, 7).",Slope and lines
+What is the y-intercept of the line 4x + 5y = 30?,Slope and lines
+"Are the lines y = 2x + 3 and 4x − 2y = 8 parallel, perpendicular, or neither?",Slope and lines
+A line crosses the x-axis at 6 and the y-axis at −2. What is its slope?,Slope and lines
+"the line y = mx + 4 passes through (2, 10). what is m?",Slope and lines
+"If k(x) = −2x² + 3, find k(−3).",Functions
+"For the function f(x) = 7 − 4x, find the input that gives an output of −13.",Functions
+"Given f(x) = x² and g(x) = 2x + 1, what is g(f(2))?",Functions
+"The number of visitors to a park is modeled by V(d) = 120 + 15d, where d is the number of days after opening. How many visitors are there on day 10?",Functions
+q(x) = 3x − 8. what is q(4) + q(0)?,Functions
+"If f(2x) = 6x + 1 for all x, what is f(10)?",Functions
+Solve x² − 7x + 12 = 0.,Quadratics
+Factor 2x² + 7x + 3.,Quadratics
+"The length of a rectangle is 5 more than its width, and its area is 84. What is the width?",Quadratics
+What is the axis of symmetry of y = x² − 8x + 3?,Quadratics
+For what value of k does x² + kx + 9 = 0 have exactly one real solution (k > 0)?,Quadratics
+A number squared minus 4 times the number equals 21. What are the possible values of the number?,Quadratics
+What is the sum of the roots of 3x² − 12x + 5 = 0?,Quadratics
+Simplify (2a³)⁴.,Exponents
+What is the value of 32^(3/5)?,Exponents
+"An investment of $1,000 earns 5% interest compounded yearly. How much is it worth after 3 years?",Exponents
+"A radioactive substance loses half its mass every 10 days. Starting from 80 grams, how much is left after 30 days?",Exponents
+Simplify y⁷ ÷ y⁻³.,Exponents
+Express the square root of 108 using the simplest radical.,Exponents
+"On a map, 2 cm represents 25 km. How far apart are two towns that are 7 cm apart on the map?",Ratios and rates
+A pump fills a 600-liter pool in 40 minutes. What is the pumping rate in liters per minute?,Ratios and rates
+A movie lasts 2 hours and 15 minutes. How long is it in seconds?,Ratios and rates
+Juice costs $4.80 for 6 bottles. What is the cost of 15 bottles at the same rate?,Ratios and rates
+Red and white paint are mixed in a 2:7 ratio. How much red paint is in 45 liters of the mix?,Ratios and rates
+"A runner covers 400 meters in 80 seconds. At that pace, how long does 1,500 meters take?",Ratios and rates
+What is 12.5% of 640?,Percent
+A laptop's price increased from $750 to $900. By what percent did it increase?,Percent
+A shirt costs $27 after a 25% discount. What was the original price?,Percent
+"If 30 percent of a number equals 18, what is the number?",Percent
+Sales tax is 8%. What is the total cost of a $45 item including tax?,Percent
+a store marked up a $40 item by 35%. what is the new price,Percent
+"What is the range of the data set 15, 4, 22, 9, 31, 12?",Statistics
+"The mean of x, 8, 10, and 14 is 11. What is x?",Statistics
+"Data set A is 5, 5, 5, 5 and data set B is 1, 3, 7, 9. Which data set has the larger standard deviation?",Statistics
+The median of seven consecutive integers is 20. What is the largest of the integers?,Statistics
+"In a group of 12 people, the average age is 30. One person aged 52 leaves. What is the new average age?",Statistics
+"find the mode of 2, 9, 4, 9, 6, 2, 9",Statistics
+"A box has 6 chocolate, 4 vanilla, and 5 strawberry cookies. If one cookie is chosen at random, what is the probability it is not vanilla?",Probability
+Three fair coins are flipped. What is the probability of getting exactly two heads?,Probability
+A number is picked at random from 1 to 20. What is the probability it is a multiple of 3?,Probability
+"Of 80 employees, 32 drive to work. Among the drivers, 8 carpool. What is the probability a randomly chosen driver carpools?",Probability
+Two dice are rolled. What is the probability both show an even number?,Probability
+A raffle sold 250 tickets and Rita bought 10. What is the chance she wins the single prize?,Probability
+"Angles A and B are complementary, and angle A is 4 times angle B. What is angle A?",Geometry: angles
+What is the sum of the interior angles of a pentagon?,Geometry: angles
+"Two lines intersect, and one of the four angles formed measures 72°. What are the other three angles?",Geometry: angles
+"The angles of a triangle are x, x + 20, and 2x. What is x?",Geometry: angles
+An isosceles triangle has a vertex angle of 40°. What is each base angle?,Geometry: angles
+what is the supplement of 107 degrees,Geometry: angles
+"Triangles JKL and MNO are similar. JK = 8, MN = 20, and KL = 10. Find NO.",Geometry: similar triangles
+A girl 5 ft tall stands 12 ft from a lamppost and casts a 4 ft shadow. How tall is the lamppost?,Geometry: similar triangles
+Two similar triangles have areas of 16 and 49. What is the ratio of their corresponding sides?,Geometry: similar triangles
+"A line parallel to one side of a triangle divides the other two sides. If one side is split into segments of 3 and 9, and the other side into 4 and x, what is x?",Geometry: similar triangles
+"In similar triangles, the shortest sides are 6 and 9. If the longest side of the smaller triangle is 14, what is the longest side of the larger triangle?",Geometry: similar triangles
+A photo of a triangular sail is similar to the real sail. In the photo the sail is 4 in tall and 3 in wide; the real sail is 12 ft wide. How tall is the real sail?,Geometry: similar triangles
+What is the perimeter of a rectangle that is 13 m long and 7.5 m wide?,Geometry: area and perimeter
+A triangle has an area of 54 square inches and a base of 12 inches. What is its height?,Geometry: area and perimeter
+A cube has edges of 5 cm. What is its volume?,Geometry: area and perimeter
+A parallelogram has a base of 11 and a height of 6. What is its area?,Geometry: area and perimeter
+"A rectangular pool is 25 m long, 10 m wide, and 2 m deep. How many cubic meters of water does it hold?",Geometry: area and perimeter
+how many square tiles of side 0.5 m are needed to cover a 6 m by 4 m floor,Geometry: area and perimeter
+What is the area of a circle with a radius of 7 cm? Use π ≈ 22/7.,Geometry: circles
+A wheel has a diameter of 28 inches. How far does it travel in one full turn?,Geometry: circles
+A sector has a central angle of 90° in a circle of radius 10. What is the area of the sector?,Geometry: circles
+What are the center and radius of x² + y² − 6x + 4y − 12 = 0?,Geometry: circles
+A cylindrical water bottle has a radius of 3 cm and a height of 20 cm. What is its volume in terms of π?,Geometry: circles
+What is the surface area of a sphere with radius 5?,Geometry: circles
+A kite string is 50 m long and the kite is 30 m above the ground directly over a point. How far is that point from the person holding the string?,Geometry: right triangles
+"In right triangle XYZ, the right angle is at Z, XZ = 5, and YZ = 12. What is sin X?",Geometry: right triangles
+"Do side lengths 8, 15, and 17 form a right triangle? Explain using the Pythagorean theorem.",Geometry: right triangles
+A square has a side of 10. What is the length of its diagonal?,Geometry: right triangles
+"In a 45-45-90 triangle, each leg is 9. How long is the hypotenuse?",Geometry: right triangles
+A ramp rises 3 ft over a horizontal distance of 4 ft. How long is the ramp's surface?,Geometry: right triangles
