@@ -16,7 +16,6 @@ dependencies = [
     "scikit-learn>=1.10.0",
     "seaborn>=0.13.2",
     "tensorflow>=2.21 ; platform_machine != 'aarch64'",
-    "torch>=2.15.0",
     "uvicorn>=0.56.0",
 ]
 
