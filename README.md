@@ -19,7 +19,7 @@ question ──► cleaning ──► router (which topic?) ──► expert mod
 ```
 
 1. **Router** (done): reads the question and picks 1 of 16 SAT math topics.
-2. **Expert models** (in progress): one model per topic that writes the explanation. Linear equations is trained; data and notebooks for the other three Algebra topics are ready to train.
+2. **Expert models** (in progress): one model per topic that writes the explanation. Linear equations and slope and lines are trained; linear inequalities is being retrained and systems of equations is not trained yet.
 3. **App** (planned): a web page where students type a question.
 
 ### The 16 topics
@@ -60,9 +60,9 @@ Each topic has its own small character-level Transformer (4 blocks, 128 dimensio
 | Topic | Training data | Score on fresh exam questions |
 |---|---|---|
 | Linear equations | 50,000 questions | 160/200 (two exams: 83 and 77 out of 100) |
-| Linear inequalities | 50,000 questions | 68/100 with the first dataset (since improved, not retrained yet) |
+| Linear inequalities | 50,000 questions | retraining with improved data (first version: 68/100) |
 | Systems of equations | 50,000 questions | not trained yet |
-| Slope and lines | 50,000 questions | not trained yet |
+| Slope and lines | 50,000 questions | 93/100 (first version: 72; the data was improved using mistakes on this same exam) |
 
 ## Project structure
 
@@ -80,7 +80,7 @@ ai/
   models/
     router_dense.keras        word model
     router_char_dense.keras   character model
-    expert_<topic>.keras      expert model of one topic
+    expert_<topic>.keras      expert model of one topic (linear equations: expert_linear_equations_v3.keras)
   pickle/
     router_tfidf.pkl          word TF-IDF vocabulary + IDF weights + topic list
     router_char_tfidf.pkl     character TF-IDF vocabulary + IDF weights
