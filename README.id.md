@@ -62,7 +62,7 @@ Setiap materi punya Transformer kecil tingkat huruf (4 blok, 128 dimensi, sekita
 | Materi | Data training | Nilai di soal ujian baru |
 |---|---|---|
 | Persamaan linear | 50.000 soal | 160/200 (dua ujian: 83 dan 77 dari 100) |
-| Pertidaksamaan linear | 50.000 soal | belum dilatih |
+| Pertidaksamaan linear | 50.000 soal | 68/100 dengan data pertama (data sudah diperbaiki, belum dilatih ulang) |
 | Sistem persamaan | 50.000 soal | belum dilatih |
 | Gradien dan garis | 50.000 soal | belum dilatih |
 

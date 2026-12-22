@@ -60,7 +60,7 @@ Each topic has its own small character-level Transformer (4 blocks, 128 dimensio
 | Topic | Training data | Score on fresh exam questions |
 |---|---|---|
 | Linear equations | 50,000 questions | 160/200 (two exams: 83 and 77 out of 100) |
-| Linear inequalities | 50,000 questions | not trained yet |
+| Linear inequalities | 50,000 questions | 68/100 with the first dataset (since improved, not retrained yet) |
 | Systems of equations | 50,000 questions | not trained yet |
 | Slope and lines | 50,000 questions | not trained yet |
 
