@@ -1,0 +1,101 @@
+question,answer,subtype
+"What slope does the line joining (2, 3) and (6, 11) have?",2,slope_two_points
+"A line runs from (-1, 5) to (3, -7). Work out its slope.",-3,slope_two_points
+"(0, 4) and (10, 9) are two points of a line. Slope?",1/2,slope_two_points
+"My line hits (-6, -2) and (-3, 7). How steep is it (slope)?",3,slope_two_points
+"Take the points (5, 1) and (-4, 7). What is the slope of the line that connects them?",-2/3,slope_two_points
+"Between (12, -3) and (8, -3), what is the slope?",0,slope_two_points
+"A straight line has the points (1, -8) and (7, 7) on it. Its slope is what number?",5/2,slope_two_points
+"Please calculate the slope: first point (-2, 9), second point (4, -3).",-2,slope_two_points
+The line y = -4x + 7 has what slope?,-4,slope_from_equation
+3x + y = 10. I need the slope of this line.,-3,slope_from_equation
+Rearrange 2x - 5y = 15 and read off the slope.,2/5,slope_from_equation
+"For y = (3/8)x - 2, which number is the slope?",3/8,slope_from_equation
+What is m for the line 6x + 4y = 12?,-3/2,slope_from_equation
+Is the slope of y = 9 - 2x equal to 9 or -2? Give the slope.,-2,slope_from_equation
+A line is written as 4y = 20x - 8. What is its slope?,5,slope_from_equation
+x - 3y = 9 is a line. Slope = ?,1/3,slope_from_equation
+What number is the y-intercept of y = 5x - 11?,-11,y_intercept
+2x + 3y = 18 crosses the y-axis where? Write the point.,"(0, 6)",y_intercept
+"For the line 7x - y = 4, find the y-intercept.",-4,y_intercept
+I put x = 0 into 5x + 2y = -14. What y do I get?,-7,y_intercept
+The graph of y = -x + 13 meets the y-axis at which point?,"(0, 13)",y_intercept
+Which y-intercept does the line 8y = 3x + 40 have?,5,y_intercept
+"Tell me where the line y = (2/3)x - 6 hits the y-axis, as a point.","(0, -6)",y_intercept
+Where on the x-axis does y = 2x - 10 cross? Write the point.,"(5, 0)",x_intercept
+What is the x-intercept if the line is 4x + 5y = 20?,5,x_intercept
+y = -3x + 21 touches the x-axis when x equals what?,7,x_intercept
+Put y = 0 in 6x - 7y = -42 and give the x-intercept.,-7,x_intercept
+The line y = (1/2)x + 4 has which x-intercept?,-8,x_intercept
+x + 9y = 12: what's the x-intercept?,12,x_intercept
+At which point does 3x - 2y = 24 cut the x-axis?,"(8, 0)",x_intercept
+"Slope 3 and the point (2, 1) are given. Write y = mx + b for this line.",y = 3x - 5,equation_slope_point
+"A line has slope -2 and goes through (4, 5). Its equation?",y = -2x + 13,equation_slope_point
+"What line with slope 1/2 contains (6, -1)?",y = (1/2)x - 4,equation_slope_point
+The slope is 5 and the y-intercept is -8. Write the equation.,y = 5x - 8,equation_slope_point
+"If m = -4 and the line includes (-3, 10), what is the equation of the line?",y = -4x - 2,equation_slope_point
+"Which equation describes a line of slope 6 through the origin (0, 0)?",y = 6x,equation_slope_point
+"With slope -1 through (7, -2), where does the line cross the y-axis? Give the y-intercept.",5,equation_slope_point
+"Help me write the line through (-9, 2) whose slope is -2/3.",y = (-2/3)x - 4,equation_slope_point
+"What line goes through both (1, 4) and (3, 10)?",y = 3x + 1,equation_two_points
+"(0, -5) and (4, 3) are on my line. What's the equation?",y = 2x - 5,equation_two_points
+"Write y = mx + b for the line from (-2, 8) to (2, -4).",y = -3x + 2,equation_two_points
+"A line connects (6, 1) with (10, 3). Which equation does it have?",y = (1/2)x - 2,equation_two_points
+Find the rule y = mx + b if x = 5 gives y = 7 and x = 8 gives y = 1.,y = -2x + 17,equation_two_points
+"What is b when the line y = mx + b contains (3, 2) and (5, 12)?",-13,equation_two_points
+"Points (-4, -4) and (6, 6) make a line. Give the equation.",y = x,equation_two_points
+"Which linear equation is true for both (-3, 11) and (3, 7)?",y = (-2/3)x + 9,equation_two_points
+A line parallel to y = 7x - 1 has what slope?,7,parallel
+What slope is parallel to 2x + y = 6?,-2,parallel
+"Through (1, 5) runs a line parallel to y = 3x + 9. Find its equation.",y = 3x + 2,parallel
+"Give the equation of the parallel to y = -2x + 4 that contains (-3, 1).",y = -2x - 5,parallel
+The line 5x - 2y = 8 has a parallel partner. What is the slope of the partner?,5/2,parallel
+"I need a line parallel to y = (1/4)x going through (8, -3). What is it?",y = (1/4)x - 5,parallel
+"Which equation has the same slope as x + y = 2 and goes through (6, 6)?",y = -x + 12,parallel
+What slope is perpendicular to 4?,-1/4,perpendicular
+The line y = -5x + 2 is given. A perpendicular line has which slope?,1/5,perpendicular
+Find the slope of a perpendicular to 3x + 4y = 24.,4/3,perpendicular
+"Through (4, 7), draw a perpendicular to y = 2x + 1. Write its equation.",y = (-1/2)x + 9,perpendicular
+"What is the perpendicular line to y = (-1/3)x + 5 at the point (2, -2)? Give y = mx + b.",y = 3x - 8,perpendicular
+y = (2/5)x - 7 and another line make a 90 degree angle. The other line's slope is what?,-5/2,perpendicular
+"x - y = 3 is perpendicular to a line through (5, 1). What is the equation of that line?",y = -x + 6,perpendicular
+"y = 3x + 2 and y = 3x - 8: parallel, perpendicular, or neither?",parallel,compare_lines
+"Is y = 4x + 1 parallel to y = (-1/4)x + 6, perpendicular to it, or neither?",perpendicular,compare_lines
+"Parallel, perpendicular, or neither? 2x + 3y = 6 and y = (3/2)x",perpendicular,compare_lines
+"y = 5x and y = -5x, what kind of pair is this: parallel, perpendicular, or neither?",neither,compare_lines
+"Name the relation of x + 2y = 8 and 2x + 4y = 3 (parallel, perpendicular, or neither).",parallel,compare_lines
+"The slopes of two lines are 2/7 and -7/2. Are the lines parallel, perpendicular, or neither?",perpendicular,compare_lines
+"y = 6 - x and y = x + 6 are drawn. Do they look parallel, perpendicular, or neither?",perpendicular,compare_lines
+"(3, k) is on y = 4x - 5. What is k?",7,missing_coordinate
+"The slope from (1, 2) to (5, k) is 3. Find the number k.",14,missing_coordinate
+"What must a be if (a, 11) sits on the line y = 2x + 3?",4,missing_coordinate
+"A line of slope -2 contains (0, 9) and (k, 1). k = ?",4,missing_coordinate
+"2x + 5y = 30 goes through (5, t). What number is t?",4,missing_coordinate
+"Which k gives a slope of 1/2 between (-4, 3) and (6, k)?",8,missing_coordinate
+"The points (k, 6) and (2, -4) are joined by a line with slope 5. What is k?",4,missing_coordinate
+"If y = -3x + 10 at the point (n, -5), what is n?",5,missing_coordinate
+"Is (4, 9) on y = 2x + 1?",yes,point_on_line
+"Does y = -x + 6 go through (2, 3)?",no,point_on_line
+"I think (-1, 8) is on 3x + 2y = 13. Correct?",yes,point_on_line
+"Is the origin (0, 0) on the line 5x - 7y = 1?",no,point_on_line
+"Check the point (6, -2) with x - 4y = 14. Is it on the line?",yes,point_on_line
+"Does (10, 3) belong to y = (1/2)x - 1?",no,point_on_line
+What slope does y = 6 have?,0,horizontal_vertical
+The line x = 3 is vertical. What is its slope?,undefined,horizontal_vertical
+"Which equation is the horizontal line through (5, -4)?",y = -4,horizontal_vertical
+"Through (7, 2) and (7, 9) goes one line. State its equation.",x = 7,horizontal_vertical
+"I got a run of 0 for (-2, 1) and (-2, 6). So the slope is what?",undefined,horizontal_vertical
+"x: 1, 2, 3 and y: 5, 8, 11. What is the slope here?",3,table
+"A table lists x = 0, 2, 4 and y = 10, 6, 2. What equation fits?",y = -2x + 10,table
+"Three points of a line are (2, 1), (4, 6), (6, 11). What is the slope?",5/2,table
+"For x = 1, 3, 5 the y-values are 4, 10, 16. What would y be for x = 0?",1,table
+"Input 0, 5, 10. Output 3, 23, 43. How fast does the output change for each 1 of input?",4,table
+"When x goes 2, 3, 4, y goes 7, 5, 3. Write y = mx + b.",y = -2x + 11,table
+A plumber asks for $40 to show up and $55 per hour. What is the cost y for x hours as an equation?,y = 55x + 40,word_rate
+A snowman is 60 inches tall and loses 4 inches every hour. Write its height y after x hours.,y = -4x + 60,word_rate
+"At 2 hours a train has gone 130 miles, at 5 hours 325 miles. How many miles per hour is that?",65,word_rate
+A wheelchair ramp goes up 2 feet over 24 feet of ground. What slope is that?,1/12,word_rate
+3 months of a club cost $110 in total and 7 months cost $190. The first payment included a joining fee. How big is the fee?,50,word_rate
+"The bill is y = 12x + 30 for x lessons. What does each lesson add to the bill, in dollars?",12,word_rate
+A kayak costs $9 per hour plus a one-time fee of $18. What equation gives the price y for x hours?,y = 9x + 18,word_rate
+"The points (1, 8) and (6, 8) have the same height. What is the equation of their line?",y = 8,horizontal_vertical

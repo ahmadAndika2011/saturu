@@ -1,0 +1,101 @@
+question,answer,subtype
+y = 2x + 1 and 3x + y = 21. What is x?,4,substitution
+"x equals 3y, and x + 2y = 35. How much is y?",7,substitution
+Replace y with 10 - x in 5x + 2y = 38 and find x.,6,substitution
+"b = 4a - 7, 2a + 3b = 21, what is a",3,substitution
+"In 4x - y = 9 and y = x + 6, which value does y have?",11,substitution
+We are told y = -3x and 2x - y = 40. Find the value of x.,8,substitution
+"If m = n + 5 and 6m - 4n = 52, then n is what number?",11,substitution
+What x solves y = 5x - 12 together with y - 2x = 9?,7,substitution
+x + y = 17 and x - y = 5. What is the value of x?,11,elimination
+Add 3x + 2y = 16 and 5x - 2y = 16 to get rid of y. What is x?,4,elimination
+"Subtract to solve: 7x + 4y = 41, 3x + 4y = 29. I want x.",3,elimination
+-2x + 9y = 31 and 2x - 5y = -11. y = ?,5,elimination
+Which value of y fits both 6x + y = 40 and 6x - 3y = 24?,4,elimination
+p + 8q = 50 while p + 3q = 20. How large is q?,6,elimination
+Solve for y when 4x + 3y = 6 and -4x + 2y = 24.,6,elimination
+I have x - 6y = -20 and x + 2y = 12. Can you get x?,4,elimination
+2x + 3y = 16 and 5x - y = 6. Please find x.,2,elimination_multiply
+What is y if 3x + 4y = 25 and 2x + 5y = 26?,4,elimination_multiply
+4a - 3b = 5; 6a + 2b = 40. Find the number a.,5,elimination_multiply
+My two equations are 7x - 2y = 1 and 3x + 5y = 18. How do I get y?,3,elimination_multiply
+x + 3y = -7 and 4x - 5y = 23 are given. State x.,2,elimination_multiply
+"Get rid of one variable and find y: 5x + 6y = 8, 2x + 3y = 5",3,elimination_multiply
+"When 9x + 2y = 48 and 4x + 3y = 34, what does x come out to?",4,elimination_multiply
+The pair of equations -3x + 2y = 12 and 5x + 4y = 2 has one solution. Its y is what?,3,elimination_multiply
+At which point do y = 3x - 4 and y = -x + 8 cross each other?,"(3, 5)",intersection
+Line one is y = 2x + 7. Line two is y = 5x - 2. Where do they meet?,"(3, 13)",intersection
+"Two graphs, y = x + 9 and y = 4x, share one point. What is it?","(3, 12)",intersection
+y = -2x + 3 crosses y = 6x - 13. Give the x-coordinate of the crossing.,2,intersection
+How high (what y) do the lines y = 4x - 10 and y = x + 5 meet?,10,intersection
+I drew y = -3x + 1 and y = 2x + 21. Where should the lines intersect?,"(-4, 13)",intersection
+Find where y = 7x + 2 meets y = 3x - 14.,"(-4, -26)",intersection
+"Solve this system for me: x + y = 12, 2x - y = 9.","(7, 5)",ordered_pair
+"y = x - 3 and 4x + y = 27. Write (x, y).","(6, 3)",ordered_pair
+"Which x and y make 3x + 5y = 1 and x - 5y = 27 true? Answer as (x, y).","(7, -4)",ordered_pair
+"System: 2x + 7y = 34, 3x + 2y = 17. What pair (x, y) solves it?","(3, 4)",ordered_pair
+The solution set of 6x + y = -9 and 2x - y = -7 is one point. Which point?,"(-2, 3)",ordered_pair
+"x = 2y + 1, 3x - 4y = 13, what are x and y?","(11, 5)",ordered_pair
+"How would you solve 5x - 3y = 30 and 2x + 3y = -9 to get (x, y)?","(3, -5)",ordered_pair
+"If x + 2y = 11 and x - y = 2, what is x + y?",8,expression_value
+y = 2x and x + y = 18. How much is y - x?,6,expression_value
+3x + y = 19 and x + y = 9. Compute 2x + 3y.,22,expression_value
+I solved 4x - y = 14 and 2x + y = 10. What should x - y be?,2,expression_value
+Find a + b from a = b + 6 and 3a - b = 32.,20,expression_value
+The numbers x and y satisfy 5x + 2y = 4 and 3x - 2y = 12. What is 3x + y?,3,expression_value
+"For 2x + 3y = 13 and 5x - 3y = 1, give the product xy.",6,expression_value
+"If 2x + 3y = 8, how much is 6x + 9y?",24,equation_multiple
+x - 4y = 5. Then what is -2x + 8y?,-10,equation_multiple
+10a + 15b = 70. Use it to find 2a + 3b.,14,equation_multiple
+Add 2x + y = 10 and x + 2y = 11. What is x + y?,7,equation_multiple
+"7x + 5y = 46 and 3x + y = 14. Without solving for x and y, what is x + y?",8,equation_multiple
+"If 5p - 2q = 9, tell me 20p - 8q.",36,equation_multiple
+How many solutions? 2x + 3y = 6 and 4x + 6y = 12,infinitely many solutions,number_of_solutions
+Do the lines y = 5x + 1 and y = 5x - 4 ever meet? Say how many solutions there are.,no solution,number_of_solutions
+y = 2x + 3 and y = -x + 3. Number of solutions?,one solution,number_of_solutions
+"A system has the equations 3x - y = 4 and 6x - 2y = 10. Does it have one, none or infinitely many solutions?",no solution,number_of_solutions
+"Is the number of solutions of x + y = 5 and x - y = 5 zero, one, or infinite?",one solution,number_of_solutions
+"y = 4x - 1 and -8x + 2y = -2 are given. How many (x, y) solve both?",infinitely many solutions,number_of_solutions
+Tell how many solutions there are for 5x + 10y = 20 and x + 2y = 3.,no solution,number_of_solutions
+kx + 2y = 7 and 6x + 4y = 5 have no solution. What number is k?,3,constant_k
+"The system y = kx + 8, y = 3x - 2 has no solution. k = ?",3,constant_k
+"If 2x - 5y = 3 and 8x + ky = 12 have infinitely many solutions, k is what?",-20,constant_k
+"(2, 5) solves kx + 3y = 21. What is k?",3,constant_k
+"x + 4y = 6 and 3x + 12y = k are the same line, so there are infinitely many solutions. Find k.",18,constant_k
+"The point (-1, 4) is on the line 5x + ky = 11. Get k.",4,constant_k
+For which c is there no solution to 3x + cy = 4 and 9x - 6y = 1?,-2,constant_k
+"Is (3, 2) a solution to the system x + y = 5 and 2x - y = 4?",yes,check_solution
+"Does the pair (1, 6) work in both y = 4x + 2 and x + y = 8?",no,check_solution
+"Someone got (-2, 7) for 3x + y = 1 and x + 2y = 12. Is it right?",yes,check_solution
+Try x = 4 and y = -1 in x - y = 5 and 2x + 3y = 5. Does it solve the system?,yes,check_solution
+"Is (0, 9) where y = 9 - 2x and y = 3x + 8 meet?",no,check_solution
+"Do 5x + 2y = 11 and x - 3y = -8 both hold at (1, 3)?",yes,check_solution
+"A movie theater sold 80 tickets. Adult tickets were $9, child tickets were $5, and the total was $560. How many adult tickets were sold?",40,word_count_value
+"Rosa has 24 coins, only nickels and quarters. They are worth 320 cents. How many quarters does Rosa have?",10,word_count_value
+Pigs and chickens on a farm have 35 heads and 100 legs. How many chickens are there?,20,word_count_value
+A quiz has 20 questions. Some are worth 3 points and the others 5 points. The quiz is worth 76 points. How many 5-point questions are there?,8,word_count_value
+A bike shop has 30 bicycles and tricycles with 73 wheels. How many tricycles does it have?,13,word_count_value
+"Leo worked 25 hours in two jobs. One job pays $12 an hour, the other pays $15 an hour. Leo made $330. How many hours were in the $15 job?",10,word_count_value
+"For a party, 50 drinks were bought: juice for $3 and water for $1. The bill was $94. How many juices were bought?",22,word_count_value
+A plane has 120 seats. First class is $400 and economy is $150. A full plane brings in $23000. How many first class seats are there?,20,word_count_value
+3 pens and 2 notebooks cost $16. 1 pen and 2 notebooks cost $12. What does a pen cost?,2,word_prices
+Two sandwiches and three drinks are $26. Four sandwiches and one drink are $32. How much is a sandwich?,7,word_prices
+Kim pays $30 for 5 apples and 3 mangoes. Lee pays $21 for 2 apples and 3 mangoes. What is the price of a mango?,5,word_prices
+A family of 2 adults and 3 children pays $54 at the zoo. A family of 1 adult and 4 children pays $47. How much is a child's ticket?,8,word_prices
+6 plates and 5 cups weigh 90 ounces. 2 plates and 5 cups weigh 50 ounces. How many ounces does one plate weigh?,10,word_prices
+The bill for 3 pizzas and 4 salads was $71. The bill for 2 pizzas and 1 salad was $34. How much did each pizza cost?,13,word_prices
+4 hats and 1 scarf cost $58. 1 hat and 2 scarves cost $32. How much is 1 scarf?,10,word_prices
+Two numbers add to 50 and differ by 14. What is the bigger number?,32,word_sum_difference
+Tom is 6 years older than Ana. Together they are 40 years old. How old is Ana?,17,word_sum_difference
+A 90-inch board is cut in two. One part is 22 inches longer. How many inches is the shorter part?,34,word_sum_difference
+"There are 31 students in a room, 5 more boys than girls. How many boys?",18,word_sum_difference
+Our team won 8 more games than it lost and played 36 games in all. How many wins do we have?,22,word_sum_difference
+One number is 4 times another and together they make 65. What is the smaller number?,13,word_ratio
+Mia has 3 times as many stickers as Jon. They have 72 in total. How many stickers does Mia have?,54,word_ratio
+A number is 5 more than twice another number. The two numbers add up to 47. Find the larger one.,33,word_ratio
+"In a parking lot there are 6 times as many cars as vans, 84 vehicles in all. How many vans are there?",12,word_ratio
+Dad is 3 years less than 4 times as old as Ben. The sum of their ages is 52. How old is Ben?,11,word_ratio
+3x + 6y = 21. How much is x + 2y?,7,equation_multiple
+"(5, -3) is my answer to x + y = 2 and 4x + 3y = 10. Is the system solved?",no,check_solution
+"Two friends have $120 together, and one has $34 more. How much does the friend with less have?",43,word_sum_difference
+A 56-foot rope is cut so that one piece is 7 times the other. How long is the short piece in feet?,7,word_ratio

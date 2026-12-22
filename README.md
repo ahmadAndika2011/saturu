@@ -19,7 +19,7 @@ question ──► cleaning ──► router (which topic?) ──► expert mod
 ```
 
 1. **Router** (done): reads the question and picks 1 of 16 SAT math topics.
-2. **Expert models** (in progress): one model per topic that writes the explanation.
+2. **Expert models** (in progress): one model per topic that writes the explanation. Linear equations is trained; data and notebooks for the other three Algebra topics are ready to train.
 3. **App** (planned): a web page where students type a question.
 
 ### The 16 topics
@@ -51,7 +51,18 @@ Results:
 | Character | 98.50% | 190/200 (95%) |
 | **Ensemble** | 98.23% | **192/200 (96%)** |
 
-The exam questions (`ai/datasets/ujian/`) were written separately from the training data and never used for training.
+The exam questions were written separately from the training data and never used for training.
+
+### Expert models
+
+Each topic has its own small character-level Transformer (4 blocks, 128 dimensions, about 850,000 parameters). It reads the question and writes the explanation one character at a time. While it writes, a small calculator (`ai/ipynb/calculator.py`) checks every finished calculation and corrects the number if it is wrong.
+
+| Topic | Training data | Score on fresh exam questions |
+|---|---|---|
+| Linear equations | 50,000 questions | 160/200 (two exams: 83 and 77 out of 100) |
+| Linear inequalities | 50,000 questions | not trained yet |
+| Systems of equations | 50,000 questions | not trained yet |
+| Slope and lines | 50,000 questions | not trained yet |
 
 ## Project structure
 
@@ -59,15 +70,21 @@ The exam questions (`ai/datasets/ujian/`) were written separately from the train
 ai/
   datasets/
     master-data-v3.csv     router training data: 64,000 questions (question, topic, split)
-    ujian/                 exam sets of 100 hand-written questions each (question, topic)
+    <topic>.csv            expert training data: 50,000 questions per topic
+                           (question, explanation, answer, subtype, template_id, split)
+    ujian/ujian_<topic>.csv  one exam of 100 questions per topic (question, answer, subtype)
   ipynb/
     router_training.ipynb  trains and evaluates the router
+    <topic>.ipynb          trains and tests the expert model of one topic
+    calculator.py          checks the arithmetic while an expert model writes
   models/
     router_dense.keras        word model
     router_char_dense.keras   character model
+    expert_<topic>.keras      expert model of one topic
   pickle/
     router_tfidf.pkl          word TF-IDF vocabulary + IDF weights + topic list
     router_char_tfidf.pkl     character TF-IDF vocabulary + IDF weights
+    expert_<topic>_tokenizer.pkl  character tokenizer of one expert model
 src/saturu/                application code (in progress)
 pyproject.toml, uv.lock    Python dependencies (uv)
 ```
@@ -84,6 +101,8 @@ uv sync
 
 Open `ai/ipynb/router_training.ipynb` and run the cells from the top. Sections 5 and 6 train the models; section 7 loads the saved models and compares them.
 
+To train an expert model, open its notebook (for example `ai/ipynb/linear_inequalities.ipynb`) and choose **Run All**. `<topic>` is `linear_equations`, `linear_inequalities`, `systems_of_equations` or `slope_and_lines`. Run one notebook at a time and shut down its kernel before the next one, because the Jetson shares 8 GB of memory between CPU and GPU.
+
 On a Jetson (aarch64), the TensorFlow from PyPI has no GPU support, so `pyproject.toml` skips it there. Install a TensorFlow wheel built for JetPack, then use `uv sync --inexact` so that wheel is not removed.
 
 TODO: command to run the app
@@ -96,14 +115,15 @@ Nothing in this repository was copied from that project. Everything here was bui
 
 - router dataset (`master-data-v3.csv`) and exam sets (`ujian/`)
 - cleaning function, word and character router models and their ensemble
-- TODO: expert models and app
+- expert datasets, exam sets, notebooks and calculator for the four Algebra topics
+- TODO: the other expert models and the app
 
 ## AI use disclosure
 
 I used Claude (Anthropic) as an assistant during the hackathon:
 
-- **Data**: Claude generated the router dataset (`master-data-v3.csv`) from question templates and wrote the exam question sets in `ai/datasets/ujian/`.
-- **Code**: Claude explained each step and suggested code, which I wrote and ran myself in the notebook. Claude also helped clean up this repository and write this README.
+- **Data**: Claude generated the router dataset (`master-data-v3.csv`) from question templates and wrote the exam question sets. Claude also generated the four expert datasets (`ai/datasets/<topic>.csv`) and their exams in `ai/datasets/ujian/`.
+- **Code**: Claude explained each step and suggested code, which I wrote and ran myself in the notebook. For the expert models, I built the `linear_equations` notebook step by step with Claude's guidance; Claude then tidied it, made the notebooks for the other three Algebra topics from it, and wrote `calculator.py`. Claude also helped clean up this repository and write this README.
 - **Models**: all models were trained by me, from scratch, on my own Jetson. No AI API or pretrained model is used inside Saturu.
 
 ## License
