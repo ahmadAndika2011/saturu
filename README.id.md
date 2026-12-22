@@ -19,7 +19,7 @@ soal ──► cleaning ──► router (materi apa?) ──► model ahli untu
 ```
 
 1. **Router** (selesai): membaca soal dan memilih 1 dari 16 materi SAT Math.
-2. **Model ahli** (sedang dikerjakan): satu model per materi yang menulis penjelasannya. Persamaan linear sudah dilatih; data dan notebook tiga materi Aljabar lainnya siap dilatih.
+2. **Model ahli** (sedang dikerjakan): satu model per materi yang menulis penjelasannya. Persamaan linear serta gradien dan garis sudah dilatih; pertidaksamaan linear sedang dilatih ulang dan sistem persamaan belum dilatih.
 3. **Aplikasi** (rencana): halaman web tempat siswa mengetik soal.
 
 ### 16 materi
@@ -62,9 +62,9 @@ Setiap materi punya Transformer kecil tingkat huruf (4 blok, 128 dimensi, sekita
 | Materi | Data training | Nilai di soal ujian baru |
 |---|---|---|
 | Persamaan linear | 50.000 soal | 160/200 (dua ujian: 83 dan 77 dari 100) |
-| Pertidaksamaan linear | 50.000 soal | 68/100 dengan data pertama (data sudah diperbaiki, belum dilatih ulang) |
+| Pertidaksamaan linear | 50.000 soal | sedang dilatih ulang dengan data yang diperbaiki (versi pertama: 68/100) |
 | Sistem persamaan | 50.000 soal | belum dilatih |
-| Gradien dan garis | 50.000 soal | belum dilatih |
+| Gradien dan garis | 50.000 soal | 93/100 (versi pertama: 72; data diperbaiki dari kesalahan di ujian yang sama) |
 
 ## Struktur project
 
@@ -82,7 +82,7 @@ ai/
   models/
     router_dense.keras        model kata
     router_char_dense.keras   model huruf
-    expert_<materi>.keras     model ahli satu materi
+    expert_<materi>.keras     model ahli satu materi (persamaan linear: expert_linear_equations_v3.keras)
   pickle/
     router_tfidf.pkl          kosakata + bobot IDF TF-IDF kata + daftar materi
     router_char_tfidf.pkl     kosakata + bobot IDF TF-IDF huruf
