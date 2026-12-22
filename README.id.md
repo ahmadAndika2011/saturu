@@ -19,7 +19,7 @@ soal ──► cleaning ──► router (materi apa?) ──► model ahli untu
 ```
 
 1. **Router** (selesai): membaca soal dan memilih 1 dari 16 materi SAT Math.
-2. **Model ahli** (sedang dikerjakan): satu model per materi yang menulis penjelasannya.
+2. **Model ahli** (sedang dikerjakan): satu model per materi yang menulis penjelasannya. Persamaan linear sudah dilatih; data dan notebook tiga materi Aljabar lainnya siap dilatih.
 3. **Aplikasi** (rencana): halaman web tempat siswa mengetik soal.
 
 ### 16 materi
@@ -53,7 +53,18 @@ Hasil:
 | Huruf | 98,50% | 190/200 (95%) |
 | **Ensemble** | 98,23% | **192/200 (96%)** |
 
-Soal ujian (`ai/datasets/ujian/`) ditulis terpisah dari data training dan tidak pernah dipakai untuk training.
+Soal ujian ditulis terpisah dari data training dan tidak pernah dipakai untuk training.
+
+### Model ahli
+
+Setiap materi punya Transformer kecil tingkat huruf (4 blok, 128 dimensi, sekitar 850.000 parameter). Model membaca soal lalu menulis penjelasan huruf demi huruf. Selama menulis, kalkulator kecil (`ai/ipynb/calculator.py`) memeriksa setiap hitungan yang selesai ditulis dan membetulkan angkanya kalau salah.
+
+| Materi | Data training | Nilai di soal ujian baru |
+|---|---|---|
+| Persamaan linear | 50.000 soal | 160/200 (dua ujian: 83 dan 77 dari 100) |
+| Pertidaksamaan linear | 50.000 soal | belum dilatih |
+| Sistem persamaan | 50.000 soal | belum dilatih |
+| Gradien dan garis | 50.000 soal | belum dilatih |
 
 ## Struktur project
 
@@ -61,15 +72,21 @@ Soal ujian (`ai/datasets/ujian/`) ditulis terpisah dari data training dan tidak 
 ai/
   datasets/
     master-data-v3.csv     data training router: 64.000 soal (question, topic, split)
-    ujian/                 set ujian, masing-masing 100 soal tulisan tangan (question, topic)
+    <materi>.csv           data training model ahli: 50.000 soal per materi
+                           (question, explanation, answer, subtype, template_id, split)
+    ujian/ujian_<materi>.csv  satu ujian 100 soal per materi (question, answer, subtype)
   ipynb/
     router_training.ipynb  melatih dan mengevaluasi router
+    <materi>.ipynb         melatih dan menguji model ahli satu materi
+    calculator.py          memeriksa hitungan saat model ahli menulis
   models/
     router_dense.keras        model kata
     router_char_dense.keras   model huruf
+    expert_<materi>.keras     model ahli satu materi
   pickle/
     router_tfidf.pkl          kosakata + bobot IDF TF-IDF kata + daftar materi
     router_char_tfidf.pkl     kosakata + bobot IDF TF-IDF huruf
+    expert_<materi>_tokenizer.pkl  tokenizer huruf satu model ahli
 src/saturu/                kode aplikasi (sedang dikerjakan)
 pyproject.toml, uv.lock    dependency Python (uv)
 ```
@@ -86,6 +103,8 @@ uv sync
 
 Buka `ai/ipynb/router_training.ipynb` dan jalankan cell dari atas. Bagian 5 dan 6 melatih model; bagian 7 memuat model yang sudah disimpan dan membandingkannya.
 
+Untuk melatih model ahli, buka notebook materinya (misalnya `ai/ipynb/linear_inequalities.ipynb`) lalu pilih **Run All**. `<materi>` adalah `linear_equations`, `linear_inequalities`, `systems_of_equations`, atau `slope_and_lines`. Jalankan satu notebook dalam satu waktu dan matikan kernelnya sebelum lanjut, karena memori 8 GB di Jetson dipakai bersama oleh CPU dan GPU.
+
 Di Jetson (aarch64), TensorFlow dari PyPI tidak mendukung GPU, jadi `pyproject.toml` tidak memasangnya di sana. Pasang wheel TensorFlow khusus JetPack, lalu pakai `uv sync --inexact` supaya wheel itu tidak terhapus.
 
 TODO: perintah untuk menjalankan aplikasi
@@ -98,14 +117,15 @@ Tidak ada isi repository ini yang disalin dari project itu. Semua yang ada di si
 
 - dataset router (`master-data-v3.csv`) dan set ujian (`ujian/`)
 - fungsi cleaning, model router kata dan huruf, serta ensemble-nya
-- TODO: model ahli dan aplikasi
+- dataset, set ujian, notebook, dan kalkulator model ahli untuk empat materi Aljabar
+- TODO: model ahli lainnya dan aplikasi
 
 ## Pengungkapan penggunaan AI
 
 Saya memakai Claude (Anthropic) sebagai asisten selama hackathon:
 
-- **Data**: Claude membuat dataset router (`master-data-v3.csv`) dari template soal, dan menulis set soal ujian di `ai/datasets/ujian/`.
-- **Kode**: Claude menjelaskan setiap langkah dan menyarankan kode, yang saya tulis dan jalankan sendiri di notebook. Claude juga membantu merapikan repository ini dan menulis README ini.
+- **Data**: Claude membuat dataset router (`master-data-v3.csv`) dari template soal, dan menulis set soal ujian. Claude juga membuat empat dataset model ahli (`ai/datasets/<materi>.csv`) beserta ujiannya di `ai/datasets/ujian/`.
+- **Kode**: Claude menjelaskan setiap langkah dan menyarankan kode, yang saya tulis dan jalankan sendiri di notebook. Untuk model ahli, saya membangun notebook `linear_equations` langkah demi langkah dengan panduan Claude; lalu Claude merapikannya, membuat notebook tiga materi Aljabar lainnya dari notebook itu, dan menulis `calculator.py`. Claude juga membantu merapikan repository ini dan menulis README ini.
 - **Model**: semua model saya latih sendiri, dari nol, di Jetson milik saya. Saturu tidak memakai API AI atau model pretrained apa pun.
 
 ## Lisensi
