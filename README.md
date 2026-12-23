@@ -19,7 +19,7 @@ question ──► cleaning ──► router (which topic?) ──► expert mod
 ```
 
 1. **Router** (done): reads the question and picks 1 of 16 SAT math topics.
-2. **Expert models** (in progress): one model per topic that writes the explanation. Linear equations and slope and lines are trained; linear inequalities is being retrained and systems of equations is not trained yet.
+2. **Expert models** (in progress): one model per topic that writes the explanation. Five topics are trained so far (see the table of topic status below).
 3. **App** (planned): a web page where students type a question.
 
 ### The 16 topics
@@ -57,12 +57,20 @@ The exam questions were written separately from the training data and never used
 
 Each topic has its own small character-level Transformer (4 blocks, 128 dimensions, about 850,000 parameters). It reads the question and writes the explanation one character at a time. While it writes, a small calculator (`ai/ipynb/calculator.py`) checks every finished calculation and corrects the number if it is wrong.
 
-| Topic | Training data | Score on fresh exam questions |
-|---|---|---|
-| Linear equations | 50,000 questions | 160/200 (two exams: 83 and 77 out of 100) |
-| Linear inequalities | 50,000 questions | retraining with improved data (first version: 68/100) |
-| Systems of equations | 50,000 questions | not trained yet |
-| Slope and lines | 50,000 questions | 93/100 (first version: 72; the data was improved using mistakes on this same exam) |
+| Topic | Training data | Status | Score on fresh exam questions |
+|---|---|---|---|
+| Linear equations | 50,000 questions | trained | 160/200 (two exams: 83 and 77 out of 100) |
+| Linear inequalities | 50,000 questions | trained | 86/100 (first version: 68) |
+| Systems of equations | 50,000 questions | trained | 83/100 (first version: 36) |
+| Slope and lines | 50,000 questions | trained | 93/100 (first version: 72) |
+| Functions | 50,000 questions | trained | 91/100 |
+| Quadratics | 50,000 rows without explanations | not trained yet | - |
+| Exponents | none yet (notebook only) | not trained yet | - |
+| The other 9 topics | none yet | not started | - |
+
+For linear inequalities, systems of equations and slope and lines, the data was improved using mistakes on the same exam, so those scores are a little optimistic.
+
+`quadratics.csv` has only the columns `question`, `answer` and `subtype`. The notebook also needs `explanation` and `split`, so it cannot be trained from this file yet.
 
 ## Project structure
 
@@ -101,7 +109,7 @@ uv sync
 
 Open `ai/ipynb/router_training.ipynb` and run the cells from the top. Sections 5 and 6 train the models; section 7 loads the saved models and compares them.
 
-To train an expert model, open its notebook (for example `ai/ipynb/linear_inequalities.ipynb`) and choose **Run All**. `<topic>` is `linear_equations`, `linear_inequalities`, `systems_of_equations` or `slope_and_lines`. Run one notebook at a time and shut down its kernel before the next one, because the Jetson shares 8 GB of memory between CPU and GPU.
+To train an expert model, open its notebook (for example `ai/ipynb/linear_inequalities.ipynb`) and choose **Run All**. `<topic>` is `linear_equations`, `linear_inequalities`, `systems_of_equations`, `slope_and_lines` or `functions`. Run one notebook at a time and shut down its kernel before the next one, because the Jetson shares 8 GB of memory between CPU and GPU.
 
 On a Jetson (aarch64), the TensorFlow from PyPI has no GPU support, so `pyproject.toml` skips it there. Install a TensorFlow wheel built for JetPack, then use `uv sync --inexact` so that wheel is not removed.
 
@@ -115,15 +123,15 @@ Nothing in this repository was copied from that project. Everything here was bui
 
 - router dataset (`master-data-v3.csv`) and exam sets (`ujian/`)
 - cleaning function, word and character router models and their ensemble
-- expert datasets, exam sets, notebooks and calculator for the four Algebra topics
+- expert datasets, exam sets, notebooks and calculator for the four Algebra topics and Functions; the Quadratics dataset and exam; the Exponents notebook
 - TODO: the other expert models and the app
 
 ## AI use disclosure
 
 I used Claude (Anthropic) as an assistant during the hackathon:
 
-- **Data**: Claude generated the router dataset (`master-data-v3.csv`) from question templates and wrote the exam question sets. Claude also generated the four expert datasets (`ai/datasets/<topic>.csv`) and their exams in `ai/datasets/ujian/`.
-- **Code**: Claude explained each step and suggested code, which I wrote and ran myself in the notebook. For the expert models, I built the `linear_equations` notebook step by step with Claude's guidance; Claude then tidied it, made the notebooks for the other three Algebra topics from it, and wrote `calculator.py`. Claude also helped clean up this repository and write this README.
+- **Data**: Claude generated the router dataset (`master-data-v3.csv`) from question templates and wrote the exam question sets. Claude also generated the expert datasets for the four Algebra topics and Functions, their exams in `ai/datasets/ujian/`, and the Quadratics exam (`ujian_quadratics.csv`). The Quadratics training file (`quadratics.csv`) was added by me. TODO: state which tool was used to make it.
+- **Code**: Claude explained each step and suggested code, which I wrote and ran myself in the notebook. For the expert models, I built the `linear_equations` notebook step by step with Claude's guidance; Claude then tidied it, made the notebooks for the other topics from it, and wrote `calculator.py`. Claude also helped clean up this repository and write this README.
 - **Models**: all models were trained by me, from scratch, on my own Jetson. No AI API or pretrained model is used inside Saturu.
 
 ## License
