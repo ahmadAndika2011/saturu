@@ -1,0 +1,101 @@
+question,answer,subtype
+"If f(x) = 6x - 11, then f(7) equals what?",31,evaluate_linear
+g(x) = -4x + 9. Evaluate g(-5).,29,evaluate_linear
+A function is defined by h(t) = 15 - 2t. What do you get for h(10)?,-5,evaluate_linear
+Suppose p(x) = 0.5x + 3. What is p(8)?,7,evaluate_linear
+"f(x) = x + 14, so what is f(0)?",14,evaluate_linear
+"When x is 12, what does the function k(x) = 3x - 40 give?",-4,evaluate_linear
+"If f(x) = x^2 + 3x - 4, what is f(5)?",36,evaluate_quadratic
+Evaluate g(-2) for g(x) = 3x^2 - x + 6.,20,evaluate_quadratic
+h(x) = -x^2 + 10. What is h(3)?,1,evaluate_quadratic
+Let p(x) = 2x^2 - 7x. Work out p(4).,4,evaluate_quadratic
+What is the output of f(x) = x^2 - 8x + 15 when the input is 1?,8,evaluate_quadratic
+The function q is given by q(x) = 5 - 2x^2. Find q(-3).,-13,evaluate_quadratic
+f(x) = (x - 6)^2 + 1. What is f(2)?,17,evaluate_quadratic
+"If f(x) = (x + 9)/4, what is f(11)?",5,evaluate_fraction
+g(x) = 24/x - 5. Find g(3).,3,evaluate_fraction
+What is h(10) if h(x) = x/2 + 7?,12,evaluate_fraction
+Let r(x) = (3x - 1)/(x + 2). What is r(5)?,2,evaluate_fraction
+p(x) = (2x + 1)/3. What is the value of p(-8)?,-5,evaluate_fraction
+"If f(x) = 2^x, what is f(5)?",32,evaluate_exponential
+g(x) = 3 * 2^x. How much is g(4)?,48,evaluate_exponential
+Let h(x) = 5(3)^x. What is h(2)?,45,evaluate_exponential
+What is p(0) when p(x) = 7 * 4^x?,7,evaluate_exponential
+f(x) = 2^x + 9. Find f(3).,17,evaluate_exponential
+The function k is k(t) = 10^t - 1. What is k(3)?,999,evaluate_exponential
+f(x) = 4x - 3 and f(x) = 25. What is x?,7,find_input
+For what value of x does g(x) = 2x + 19 equal 7?,-6,find_input
+"If h(x) = 50 - 6x, which input gives an output of 8?",7,find_input
+"Let f(x) = 3x + 10. If f(k) = 31, what is k?",7,find_input
+The function p(x) = x/5 + 2 has the value 9 at which x?,35,find_input
+q(t) = 8t - 20. Solve q(t) = 60.,10,find_input
+I put a number into f(x) = 7x + 1 and got 50. What was my number?,7,find_input
+"If f(x) = 3x + b and f(2) = 13, what is b?",7,missing_constant
+"f(x) = ax - 5. If f(4) = 23, find a.",7,missing_constant
+The function g(x) = x^2 + c has g(3) = 4. What is c?,-5,missing_constant
+"For h(x) = kx + 8, h(-2) = 20. What is the value of the constant k?",-6,missing_constant
+Suppose p(x) = 2x^2 + mx and p(3) = 30. What is m?,4,missing_constant
+"In f(x) = b - 4x, f(5) = 1. What number is b?",21,missing_constant
+"If f(x) = 2x + 1 and g(x) = x - 6, what is f(g(10))?",9,composite
+Let f(x) = x + 8 and g(x) = 5x. Find g(f(-3)).,25,composite
+f(x) = 3x - 4. What is f(f(3))?,11,composite
+"Given f(x) = x^2 and g(x) = x + 2, what is f(g(1))?",9,composite
+p(x) = 10 - x and q(x) = 4x + 3. Evaluate p(q(2)).,-1,composite
+h(x) = 2x and k(x) = x^2 - 5. How much is k(h(3))?,31,composite
+"What do you get when g(4) is put into f, if f(x) = 6x + 2 and g(x) = 9 - 2x?",8,composite
+"If f(x) = 3x + 5, what is f(x + 2)?",3x + 11,expression_input
+g(x) = 7x - 1. Write g(2x) in simplest form.,14x - 1,expression_input
+Let h(x) = 4x - 9. Which expression equals h(x - 1)?,4x - 13,expression_input
+f(x) = 2x + 3 and g(x) = 5x - 4. What is f(g(x))?,10x - 5,expression_input
+"If p(x) = 6 - x, simplify p(3x + 2).",-3x + 4,expression_input
+"If f(x - 1) = 2x + 3, what is f(4)?",13,shifted_function
+f(x + 5) = 3x - 2 for all x. Find f(7).,4,shifted_function
+The function g satisfies g(2x) = x + 9. What is g(6)?,12,shifted_function
+h(x + 1) = x^2. What is h(5)?,16,shifted_function
+Suppose p(x - 3) = 10 - x. What is the value of p(0)?,7,shifted_function
+"If f(x) = 2x + 5, what is f(3) + f(1)?",18,combine_values
+f(x) = 4x and g(x) = x - 7. What is f(2) + g(2)?,3,combine_values
+Let h(x) = x^2 + 1. Compute h(4) - h(2).,12,combine_values
+"For g(x) = 3x - 8, how much is 2g(5)?",14,combine_values
+p(x) = x + 6 and q(x) = 2x - 1. What is p(3) * q(3)?,45,combine_values
+How much larger is f(10) than f(6) when f(x) = 5x - 2?,20,combine_values
+f is a linear function with f(1) = 5 and f(3) = 11. What is f(6)?,20,linear_from_values
+A linear function has f(0) = 4 and f(2) = 14. Which equation defines f?,f(x) = 5x + 4,linear_from_values
+"g is linear, g(2) = 9 and g(5) = 3. Find g(0).",13,linear_from_values
+"If h is a linear function, h(-1) = 2 and h(4) = 17, what is h(x)?",h(x) = 3x + 5,linear_from_values
+"The graph of a linear function f passes through (2, 1) and (4, 9). What is f(3)?",5,linear_from_values
+"For a linear function p, p(10) = 40 and p(14) = 48. What is the slope of its graph?",2,linear_from_values
+"x: 1, 2, 3, 4. f(x): 7, 10, 13, 16. What is f(3)?",13,table
+"A table shows x = 0, 2, 4, 6 with f(x) = 5, 1, -3, -7. For which x is f(x) = -3?",4,table
+"x: 2, 5, 8. g(x): 4, 9, 1. How much is g(2) + g(8)?",5,table
+"The table for f has the pairs (1, 3), (2, 4), (3, 1), (4, 2). What is f(f(1))?",1,table
+"x: 1, 2, 3. h(x): 6, 11, 16. If h is linear, what is h(5)?",26,table
+"In a table, the x values are -1, 0, 1, 2 and the f(x) values are 8, 6, 9, 3. Which x gives an output of 9?",1,table
+"If f(2) = 7 and g(x) = f(x) + 5, what is g(2)?",12,transform
+"f(4) = 10. If g(x) = f(x - 3), find g(7).",10,transform
+"The point (1, 6) is on the graph of y = f(x). Which point is on the graph of y = f(x) - 2?","(1, 4)",transform
+Suppose h(x) = 3f(x) and f(5) = -2. What is h(5)?,-6,transform
+"The graph of f contains (3, 8). The graph of f(x + 1) must contain which point?","(2, 8)",transform
+g(x) = f(x + 2) - 1 and f(9) = 4. What is g(7)?,3,transform
+For what x is f(x) = 5/(x - 8) undefined?,8,zero_undefined
+What are the zeros of f(x) = (x - 4)(x + 1)?,x = -1 and x = 4,zero_undefined
+What is the zero of the function g(x) = 3x - 21?,7,zero_undefined
+The function h(x) = (x + 1)/(2x + 10) has no value at one x. Which x?,-5,zero_undefined
+Where does the graph of p(x) = 4x + 12 cross the x-axis? Give x.,-3,zero_undefined
+The cost of a bike rental is C(h) = 6h + 10 dollars for h hours. How much do 4 hours cost?,34,word_evaluate
+A candle's height is H(t) = 30 - 2t cm after t hours. How tall is the candle after 9 hours?,12,word_evaluate
+A plumber charges P(h) = 45h + 60 dollars for h hours of work. What would 3 hours of work cost?,195,word_evaluate
+The number of followers after d days is N(d) = 25d + 400. How many followers are there after 12 days?,700,word_evaluate
+"T(m) = 20 + 3m is the temperature of an oven, in degrees, m minutes after it is switched on. Find the temperature after 50 minutes.",170,word_evaluate
+A taxi ride of m miles costs C(m) = 3m + 4 dollars. Ana paid $25. How many miles was the ride?,7,word_solve
+"W(t) = 500 - 20t is the water left in a tank, in liters, after t minutes. After how many minutes are 140 liters left?",18,word_solve
+Leo's savings are S(w) = 15w + 80 dollars after w weeks. When will Leo have $230? Give the number of weeks.,10,word_solve
+A plant is h(d) = 2d + 5 cm tall after d days. On which day is it 31 cm tall?,13,word_solve
+A printing shop charges P(n) = 2n + 15 dollars for n posters. The bill was $75. How many posters were printed?,30,word_solve
+The value of a laptop is V(y) = 900 - 150y dollars after y years. After how many years is it worth $300?,4,word_solve
+C(t) = 12t + 35 is the cost in dollars of a boat rental for t hours. How much does each extra hour cost?,12,word_meaning
+A pool holds V(m) = 40m + 250 gallons after m minutes of filling. How many gallons were in it at the start?,250,word_meaning
+The function P(d) = 60 - 4d gives the pages of a book left after d days. By how many pages does it go down each day?,4,word_meaning
+"A gym charges $30 to join and $18 per month. Which function C gives the total cost, in dollars, for m months?",C(m) = 18m + 30,word_build
+A tree is 90 cm tall and grows 12 cm per year. Write a function h for its height after t years.,h(t) = 12t + 90,word_build
+A phone battery is at 100 percent and loses 8 percent every hour. Write a function B for the battery level after t hours.,B(t) = -8t + 100,word_build
