@@ -19,7 +19,7 @@ soal ──► cleaning ──► router (materi apa?) ──► model ahli untu
 ```
 
 1. **Router** (selesai): membaca soal dan memilih 1 dari 16 materi SAT Math.
-2. **Model ahli** (sedang dikerjakan): satu model per materi yang menulis penjelasannya. Persamaan linear serta gradien dan garis sudah dilatih; pertidaksamaan linear sedang dilatih ulang dan sistem persamaan belum dilatih.
+2. **Model ahli** (sedang dikerjakan): satu model per materi yang menulis penjelasannya. Sejauh ini lima materi sudah dilatih (lihat tabel status materi di bawah).
 3. **Aplikasi** (rencana): halaman web tempat siswa mengetik soal.
 
 ### 16 materi
@@ -59,12 +59,20 @@ Soal ujian ditulis terpisah dari data training dan tidak pernah dipakai untuk tr
 
 Setiap materi punya Transformer kecil tingkat huruf (4 blok, 128 dimensi, sekitar 850.000 parameter). Model membaca soal lalu menulis penjelasan huruf demi huruf. Selama menulis, kalkulator kecil (`ai/ipynb/calculator.py`) memeriksa setiap hitungan yang selesai ditulis dan membetulkan angkanya kalau salah.
 
-| Materi | Data training | Nilai di soal ujian baru |
-|---|---|---|
-| Persamaan linear | 50.000 soal | 160/200 (dua ujian: 83 dan 77 dari 100) |
-| Pertidaksamaan linear | 50.000 soal | sedang dilatih ulang dengan data yang diperbaiki (versi pertama: 68/100) |
-| Sistem persamaan | 50.000 soal | belum dilatih |
-| Gradien dan garis | 50.000 soal | 93/100 (versi pertama: 72; data diperbaiki dari kesalahan di ujian yang sama) |
+| Materi | Data training | Status | Nilai di soal ujian baru |
+|---|---|---|---|
+| Persamaan linear | 50.000 soal | sudah dilatih | 160/200 (dua ujian: 83 dan 77 dari 100) |
+| Pertidaksamaan linear | 50.000 soal | sudah dilatih | 86/100 (versi pertama: 68) |
+| Sistem persamaan | 50.000 soal | sudah dilatih | 83/100 (versi pertama: 36) |
+| Gradien dan garis | 50.000 soal | sudah dilatih | 93/100 (versi pertama: 72) |
+| Fungsi | 50.000 soal | sudah dilatih | 91/100 |
+| Persamaan kuadrat | 50.000 baris tanpa penjelasan | belum dilatih | - |
+| Eksponen | belum ada (baru notebook) | belum dilatih | - |
+| 9 materi lainnya | belum ada | belum dikerjakan | - |
+
+Untuk pertidaksamaan linear, sistem persamaan, serta gradien dan garis, data diperbaiki dari kesalahan di ujian yang sama, jadi nilainya agak optimistis.
+
+`quadratics.csv` hanya punya kolom `question`, `answer`, dan `subtype`. Notebook juga butuh `explanation` dan `split`, jadi belum bisa dilatih dari file ini.
 
 ## Struktur project
 
@@ -103,7 +111,7 @@ uv sync
 
 Buka `ai/ipynb/router_training.ipynb` dan jalankan cell dari atas. Bagian 5 dan 6 melatih model; bagian 7 memuat model yang sudah disimpan dan membandingkannya.
 
-Untuk melatih model ahli, buka notebook materinya (misalnya `ai/ipynb/linear_inequalities.ipynb`) lalu pilih **Run All**. `<materi>` adalah `linear_equations`, `linear_inequalities`, `systems_of_equations`, atau `slope_and_lines`. Jalankan satu notebook dalam satu waktu dan matikan kernelnya sebelum lanjut, karena memori 8 GB di Jetson dipakai bersama oleh CPU dan GPU.
+Untuk melatih model ahli, buka notebook materinya (misalnya `ai/ipynb/linear_inequalities.ipynb`) lalu pilih **Run All**. `<materi>` adalah `linear_equations`, `linear_inequalities`, `systems_of_equations`, `slope_and_lines`, atau `functions`. Jalankan satu notebook dalam satu waktu dan matikan kernelnya sebelum lanjut, karena memori 8 GB di Jetson dipakai bersama oleh CPU dan GPU.
 
 Di Jetson (aarch64), TensorFlow dari PyPI tidak mendukung GPU, jadi `pyproject.toml` tidak memasangnya di sana. Pasang wheel TensorFlow khusus JetPack, lalu pakai `uv sync --inexact` supaya wheel itu tidak terhapus.
 
@@ -117,15 +125,15 @@ Tidak ada isi repository ini yang disalin dari project itu. Semua yang ada di si
 
 - dataset router (`master-data-v3.csv`) dan set ujian (`ujian/`)
 - fungsi cleaning, model router kata dan huruf, serta ensemble-nya
-- dataset, set ujian, notebook, dan kalkulator model ahli untuk empat materi Aljabar
+- dataset, set ujian, notebook, dan kalkulator model ahli untuk empat materi Aljabar dan Fungsi; dataset dan ujian Persamaan kuadrat; notebook Eksponen
 - TODO: model ahli lainnya dan aplikasi
 
 ## Pengungkapan penggunaan AI
 
 Saya memakai Claude (Anthropic) sebagai asisten selama hackathon:
 
-- **Data**: Claude membuat dataset router (`master-data-v3.csv`) dari template soal, dan menulis set soal ujian. Claude juga membuat empat dataset model ahli (`ai/datasets/<materi>.csv`) beserta ujiannya di `ai/datasets/ujian/`.
-- **Kode**: Claude menjelaskan setiap langkah dan menyarankan kode, yang saya tulis dan jalankan sendiri di notebook. Untuk model ahli, saya membangun notebook `linear_equations` langkah demi langkah dengan panduan Claude; lalu Claude merapikannya, membuat notebook tiga materi Aljabar lainnya dari notebook itu, dan menulis `calculator.py`. Claude juga membantu merapikan repository ini dan menulis README ini.
+- **Data**: Claude membuat dataset router (`master-data-v3.csv`) dari template soal, dan menulis set soal ujian. Claude juga membuat dataset model ahli untuk empat materi Aljabar dan Fungsi, ujiannya di `ai/datasets/ujian/`, serta ujian Persamaan kuadrat (`ujian_quadratics.csv`). File training Persamaan kuadrat (`quadratics.csv`) saya tambahkan sendiri. TODO: sebutkan alat yang dipakai untuk membuatnya.
+- **Kode**: Claude menjelaskan setiap langkah dan menyarankan kode, yang saya tulis dan jalankan sendiri di notebook. Untuk model ahli, saya membangun notebook `linear_equations` langkah demi langkah dengan panduan Claude; lalu Claude merapikannya, membuat notebook materi lainnya dari notebook itu, dan menulis `calculator.py`. Claude juga membantu merapikan repository ini dan menulis README ini.
 - **Model**: semua model saya latih sendiri, dari nol, di Jetson milik saya. Saturu tidak memakai API AI atau model pretrained apa pun.
 
 ## Lisensi
