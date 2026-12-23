@@ -1,0 +1,101 @@
+question,answer,subtype
+(x - 6)(x + 2) = 0. Which x values work?,x = -2 and x = 6,solve_factored
+"If (x + 9)(x - 4) = 0 and x is positive, what is x?",4,solve_factored
+The product (x - 1)(x - 15) is 0. What is the biggest number x could be?,15,solve_factored
+(2x - 10)(x + 3) = 0. Tell me the smaller of its two solutions.,-3,solve_factored
+x(x - 8) = 0. Name every solution.,x = 0 and x = 8,solve_factored
+Which negative number makes (3x + 12)(x - 5) equal to 0?,-4,solve_factored
+x^2 - 9x + 20 = 0 has two solutions. What are they?,x = 4 and x = 5,solve_formula
+How do you solve x^2 + 3x - 18 = 0? I want both answers.,x = -6 and x = 3,solve_formula
+"Of the two roots of x^2 - 4x - 21 = 0, which one is bigger?",7,solve_formula
+The graph of y = x^2 + 2x - 15 hits the x-axis twice. At which x values?,x = -5 and x = 3,solve_formula
+"If x > 0 and x^2 = 5x + 24, then x is what number?",8,solve_formula
+2x^2 - 7x + 3 = 0. What is the lesser solution?,1/2,solve_formula
+Use the quadratic formula on x^2 - 6x + 7 = 0. What are the exact solutions?,x = 3 ± √2,solve_radical
+x^2 + 5x + 3 = 0. Leave your answer with a square root.,x = (-5 ± √13)/2,solve_radical
+Which positive x makes x^2 - 4x = 14 true? Give the exact value.,x = 2 + 3√2,solve_radical
+"Can x^2 + 2x + 9 = 0 be solved with real numbers? If so, give the solutions.",no real solutions,solve_radical
+2x^2 + 6x + 1 = 0. Solve it and simplify the root.,x = (-3 ± √7)/2,solve_radical
+What exact values of x solve x^2 + 8x - 4 = 0?,x = -4 ± 2√5,solve_radical
+x^2 = 121. What can x be?,x = -11 and x = 11,square_root
+3x^2 = 48 and x is negative. How much is x?,-4,square_root
+(x - 5)^2 = 9. Which two numbers can x be?,x = 2 and x = 8,square_root
+Get x from x^2 - 20 = 0. Use a simplified radical.,x = ±2√5,square_root
+(x + 1)^2 = 6. Solve and keep the root.,x = -1 ± √6,square_root
+2x^2 - 7 = 65 with x > 0. Find x.,6,square_root
+Count the real solutions of x^2 + 4x + 9 = 0.,0,number_of_solutions
+In how many points does y = x^2 - 6x + 9 touch the x-axis?,1,number_of_solutions
+"Does 2x^2 - 5x - 1 = 0 have 0, 1 or 2 real solutions?",2,number_of_solutions
+Compute b^2 - 4ac for 3x^2 + 2x - 4 = 0.,52,number_of_solutions
+-x^2 + 3x - 8 = 0. How many real numbers x make this true?,0,number_of_solutions
+What number is the discriminant of x^2 - 7x + 5?,29,number_of_solutions
+Add the two solutions of x^2 - 11x + 24 = 0. What do you get?,11,sum_product
+The solutions of 2x^2 + 10x - 6 = 0 are r and s. What is r + s?,-5,sum_product
+"If you multiply both roots of x^2 + 7x - 30 = 0, what comes out?",-30,sum_product
+r and s solve 3x^2 - 5x - 12 = 0. How much is rs?,-4,sum_product
+4x^2 - 6x + 1 = 0. What do its solutions add up to?,3/2,sum_product
+"Without solving x^2 = 9x - 4, tell me the sum of its solutions.",9,sum_product
+Multiply (x + 7)(x - 2).,x^2 + 5x - 14,expand
+What does (2x + 1)(x - 6) look like without parentheses?,2x^2 - 11x - 6,expand
+(x - 9)^2 is the same as which trinomial?,x^2 - 18x + 81,expand
+(3x + 2)^2 = ax^2 + bx + c. What number is b?,12,expand
+"After multiplying (x - 8)(x - 3) out, which number stands alone at the end?",24,expand
+Turn (4x - 5)(4x + 5) into standard form.,16x^2 - 25,expand
+Write x^2 + 11x + 28 as a product.,(x + 4)(x + 7),factor
+x^2 - 2x - 35 = (x + p)(x + q). Give the factored form.,(x - 7)(x + 5),factor
+How does x^2 - 49 factor?,(x - 7)(x + 7),factor
+Take out the common factor: 6x^2 + 15x.,3x(2x + 5),factor
+x^2 - 10x + 25 is a perfect square. Of what?,(x - 5)^2,factor
+9x^2 - 16 is a difference of squares. Factor it.,(3x - 4)(3x + 4),factor
+y = 2(x - 4)^2 + 7. Where is the vertex?,"(4, 7)",vertex_form
+How low does f(x) = (x + 3)^2 - 5 go? Give the smallest value.,-5,vertex_form
+f(x) = -3(x + 6)^2 + 10 is greatest at which x?,-6,vertex_form
+The parabola y = (x - 1)^2 - 8 is symmetric about which line?,x = 1,vertex_form
+What is the highest value that y = 12 - (x - 2)^2 reaches?,12,vertex_form
+Name the turning point of y = -(x + 5)^2.,"(-5, 0)",vertex_form
+y = x^2 - 8x + 3 has its lowest point at which x?,4,vertex_standard
+How small can x^2 + 6x + 14 get?,5,vertex_standard
+Where is the vertex of y = 2x^2 - 12x + 11?,"(3, -7)",vertex_standard
+f(x) = -x^2 + 10x - 9. What is the greatest value of f?,16,vertex_standard
+Which vertical line cuts the parabola y = 3x^2 + 6x - 2 in half?,x = -1,vertex_standard
+The top of the parabola y = -2x^2 + 4x + 1 is at what x?,1,vertex_standard
+Complete the square: x^2 + 8x + 5.,(x + 4)^2 - 11,complete_square
+x^2 - 6x + 20 = (x - 3)^2 + k. How much is k?,11,complete_square
+Put y = x^2 - 10x + 30 into vertex form.,y = (x - 5)^2 + 5,complete_square
+What must be added to x^2 + 14x to get a perfect square?,49,complete_square
+x^2 + 2x - 3 has the form (x + h)^2 + k. What is h?,1,complete_square
+Rewrite x^2 - 4x as a square minus a number.,(x - 2)^2 - 4,complete_square
+A quadratic x^2 + bx + c = 0 has the solutions 2 and 9. Write it.,x^2 - 11x + 18 = 0,build_equation
+Give x^2 + bx + c = 0 if its roots are -4 and 6.,x^2 - 2x - 24 = 0,build_equation
+"y = a(x - 1)^2 + 3 goes through (3, 11). How much is a?",2,build_equation
+Where does y = 4x^2 - 9x + 13 meet the y-axis? Give the y-value.,13,build_equation
+"A parabola has its vertex at (2, -5) and contains (4, 7). Find a in y = a(x - 2)^2 - 5.",3,build_equation
+"At x = 0, how high is the parabola y = 2(x - 3)^2 + 1?",19,build_equation
+x^2 + 12x + c = 0 has just one real solution. What is c?,36,missing_constant
+x = 3 solves x^2 + kx - 15 = 0. How big is k?,2,missing_constant
+2 is a root of x^2 - 9x + c = 0. Work out c.,14,missing_constant
+One solution of x^2 - 10x + 21 = 0 is 3. What is the other one?,7,missing_constant
+For which c does the graph of y = x^2 - 6x + c touch the x-axis only once?,9,missing_constant
+"Since x = -5 fits x^2 + bx + 10 = 0, what must b be?",7,missing_constant
+At which x values do y = x^2 and y = 3x + 10 meet?,x = -2 and x = 5,line_parabola
+How many times do y = x^2 + 4 and y = 2x + 1 cross?,0,line_parabola
+y = x^2 - 5x + 9 and y = x + 1 share two points. What is the larger x?,4,line_parabola
+The line y = 7 cuts y = x^2 - 6x + 12 at two x values. Name them.,x = 1 and x = 5,line_parabola
+y = 4x - 4 and y = x^2. In how many points do these graphs meet?,1,line_parabola
+The curve y = x^2 + 2x and the line y = 15 meet at a positive x. Which one?,3,line_parabola
+Two consecutive positive integers multiply to 132. Which is the smaller one?,11,word_number
+"I squared a positive number, then added the number. I got 90. What was my number?",9,word_number
+"One positive number is 5 more than another, and their product is 84. What is the smaller number?",7,word_number
+A positive number squared is 40 more than 3 times the number. What is the number?,8,word_number
+Mia multiplies two positive integers in a row and gets 240. What is the bigger integer?,16,word_number
+Take 6 times a positive number away from its square and 27 is left. Find the number.,9,word_number
+A garden is 4 meters longer than it is wide. It covers 96 square meters. How wide is it?,8,word_area
+"The area of a poster is 150 square inches, and its length is 5 inches more than its width. How long is the poster?",15,word_area
+A rectangular rug has an area of 54 square feet. The width is 3 feet less than the length. What is the width in feet?,6,word_area
+"A phone screen is 7 cm taller than wide, with an area of 98 square cm. Find its width.",7,word_area
+A parking lot has an area of 1200 square yards. It is 10 yards longer than it is wide. How many yards long is it?,40,word_area
+A ball's height is h(t) = -16t^2 + 64t + 5 feet after t seconds. When is it at its highest?,2,word_motion
+h(t) = -16t^2 + 32t + 48 is the height of a stone in feet. After how many seconds does it land?,3,word_motion
+"A toy rocket follows h(t) = -5t^2 + 30t + 2, in meters. How high does it get at most?",47,word_motion
+A diver's height in feet is h(t) = -16t^2 + 16t + 32. How high is the platform she jumps from?,32,word_motion
+A shop earns P(x) = -2x^2 + 80x - 300 dollars at a price of x dollars. Which price earns the most?,20,word_motion
