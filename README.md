@@ -19,22 +19,20 @@ question ──► cleaning ──► router (which topic?) ──► expert mod
 ```
 
 1. **Router** (done): reads the question and picks the SAT math topic it belongs to.
-2. **Expert models** (in progress): one model per topic that writes the explanation. Five topics are trained so far (see the table of topic status below).
+2. **Expert models** (done): one model per topic that writes the explanation. All five topics are trained.
 3. **App** (planned): a web page where students type a question.
 
-### The 15 topics
+### The 5 topics
 
-| Algebra | Advanced math | Problem solving & data | Geometry |
-|---|---|---|---|
-| Linear equations | Functions | Ratios and rates | Geometry: angles |
-| Linear inequalities | Quadratics | Percent | Geometry: similar triangles |
-| Systems of equations | | Statistics | Geometry: area and perimeter |
-| Slope and lines | | Probability | Geometry: circles |
-| | | | Geometry: right triangles |
+- Linear equations
+- Linear inequalities
+- Slope and lines
+- Systems of equations
+- Functions
 
 ### Router
 
-The saved router models and `master-data-v3.csv` still have 16 labels: the 15 topics above plus one that is no longer part of the project.
+The saved router models and `master-data-v3.csv` have 16 labels, more than the 5 topics above. A question can therefore be sent to a topic that has no expert model.
 
 The router is an ensemble of two classifiers. Both use the same recipe (TF-IDF → Dense 128 → softmax, dropout, L2, label smoothing), but they read the question differently:
 
@@ -66,12 +64,8 @@ Each topic has its own small character-level Transformer (4 blocks, 128 dimensio
 | Systems of equations | 50,000 questions | trained | 83/100 (first version: 36) |
 | Slope and lines | 50,000 questions | trained | 93/100 (first version: 72) |
 | Functions | 50,000 questions | trained | 91/100 |
-| Quadratics | 31,008 rows without explanations | not trained yet | - |
-| The other 9 topics | none yet | not started | - |
 
 For linear inequalities, systems of equations and slope and lines, the data was improved using mistakes on the same exam, so those scores are a little optimistic.
-
-`quadratics.csv` has only the columns `question`, `answer` and `subtype`. The notebook also needs `explanation` and `split`, so it cannot be trained from this file yet.
 
 ## Project structure
 
@@ -79,7 +73,7 @@ For linear inequalities, systems of equations and slope and lines, the data was 
 ai/
   datasets/
     master-data-v3.csv     router training data: 64,000 questions (question, topic, split)
-    <topic>.csv            expert training data: 50,000 questions per trained topic
+    <topic>.csv            expert training data: 50,000 questions per topic
                            (question, explanation, answer, subtype, template_id, split)
     ujian/ujian_<topic>.csv  one exam of 100 questions per topic (question, answer, subtype)
   ipynb/
@@ -124,14 +118,14 @@ Nothing in this repository was copied from that project. Everything here was bui
 
 - router dataset (`master-data-v3.csv`) and exam sets (`ujian/`)
 - cleaning function, word and character router models and their ensemble
-- expert datasets, exam sets, notebooks and calculator for the four Algebra topics and Functions; the Quadratics dataset, exam and notebook
-- TODO: the other expert models and the app
+- expert datasets, exam sets, notebooks and calculator for the five topics
+- TODO: the app
 
 ## AI use disclosure
 
 I used Claude (Anthropic) as an assistant during the hackathon:
 
-- **Data**: Claude generated the router dataset (`master-data-v3.csv`) from question templates and wrote the exam question sets. Claude also generated the expert datasets for the four Algebra topics and Functions, their exams in `ai/datasets/ujian/`, and the Quadratics exam (`ujian_quadratics.csv`). The Quadratics training file (`quadratics.csv`) was added by me. TODO: state which tool was used to make it.
+- **Data**: Claude generated the router dataset (`master-data-v3.csv`) from question templates and wrote the exam question sets. Claude also generated the expert datasets for the five topics and their exams in `ai/datasets/ujian/`.
 - **Code**: Claude explained each step and suggested code, which I wrote and ran myself in the notebook. For the expert models, I built the `linear_equations` notebook step by step with Claude's guidance; Claude then tidied it, made the notebooks for the other topics from it, and wrote `calculator.py`. Claude also helped clean up this repository and write this README.
 - **Models**: all models were trained by me, from scratch, on my own Jetson. No AI API or pretrained model is used inside Saturu.
 
