@@ -18,23 +18,25 @@ Semua model adalah jaringan saraf kecil yang dilatih dari nol dengan Keras. Tida
 soal ──► cleaning ──► router (materi apa?) ──► model ahli untuk materi itu ──► penjelasan langkah demi langkah
 ```
 
-1. **Router** (selesai): membaca soal dan memilih 1 dari 16 materi SAT Math.
+1. **Router** (selesai): membaca soal dan memilih materi SAT Math yang cocok.
 2. **Model ahli** (sedang dikerjakan): satu model per materi yang menulis penjelasannya. Sejauh ini lima materi sudah dilatih (lihat tabel status materi di bawah).
 3. **Aplikasi** (rencana): halaman web tempat siswa mengetik soal.
 
-### 16 materi
+### 15 materi
 
 | Aljabar | Matematika lanjutan | Pemecahan masalah & data | Geometri |
 |---|---|---|---|
 | Persamaan linear | Fungsi | Rasio dan laju | Sudut |
 | Pertidaksamaan linear | Persamaan kuadrat | Persentase | Segitiga sebangun |
-| Sistem persamaan | Eksponen | Statistik | Luas dan keliling |
+| Sistem persamaan | | Statistik | Luas dan keliling |
 | Gradien dan garis | | Peluang | Lingkaran |
 | | | | Segitiga siku-siku |
 
 Label di data memakai nama bahasa Inggris (misalnya `Linear equations`, `Geometry: circles`).
 
 ### Router
+
+Model router yang tersimpan dan `master-data-v3.csv` masih punya 16 label: 15 materi di atas ditambah satu materi yang tidak lagi menjadi bagian project.
 
 Router adalah gabungan (ensemble) dua classifier. Keduanya memakai resep yang sama (TF-IDF → Dense 128 → softmax, dropout, L2, label smoothing), tapi cara membaca soalnya berbeda:
 
@@ -43,7 +45,7 @@ Router adalah gabungan (ensemble) dua classifier. Keduanya memakai resep yang sa
 
 Prediksi akhir adalah rata-rata probabilitas dua model itu.
 
-Sebelum training, setiap soal dibersihkan: huruf kecil, simbol seperti `²`, `≥`, `√`, `π`, `°` diubah jadi teks, dan semua angka diganti `0` (kecuali pangkat). Dengan begitu router belajar kalimat khas setiap materi, bukan angka tertentu.
+Sebelum training, setiap soal dibersihkan: huruf kecil, simbol seperti `²`, `≥`, `√`, `π`, `°` diubah jadi teks, dan semua angka diganti `0` (kecuali angka setelah `^`, misalnya `^2`). Dengan begitu router belajar kalimat khas setiap materi, bukan angka tertentu.
 
 Hasil:
 
@@ -66,8 +68,7 @@ Setiap materi punya Transformer kecil tingkat huruf (4 blok, 128 dimensi, sekita
 | Sistem persamaan | 50.000 soal | sudah dilatih | 83/100 (versi pertama: 36) |
 | Gradien dan garis | 50.000 soal | sudah dilatih | 93/100 (versi pertama: 72) |
 | Fungsi | 50.000 soal | sudah dilatih | 91/100 |
-| Persamaan kuadrat | 50.000 baris tanpa penjelasan | belum dilatih | - |
-| Eksponen | belum ada (baru notebook) | belum dilatih | - |
+| Persamaan kuadrat | 31.008 baris tanpa penjelasan | belum dilatih | - |
 | 9 materi lainnya | belum ada | belum dikerjakan | - |
 
 Untuk pertidaksamaan linear, sistem persamaan, serta gradien dan garis, data diperbaiki dari kesalahan di ujian yang sama, jadi nilainya agak optimistis.
@@ -80,7 +81,7 @@ Untuk pertidaksamaan linear, sistem persamaan, serta gradien dan garis, data dip
 ai/
   datasets/
     master-data-v3.csv     data training router: 64.000 soal (question, topic, split)
-    <materi>.csv           data training model ahli: 50.000 soal per materi
+    <materi>.csv           data training model ahli: 50.000 soal per materi yang sudah dilatih
                            (question, explanation, answer, subtype, template_id, split)
     ujian/ujian_<materi>.csv  satu ujian 100 soal per materi (question, answer, subtype)
   ipynb/
@@ -125,7 +126,7 @@ Tidak ada isi repository ini yang disalin dari project itu. Semua yang ada di si
 
 - dataset router (`master-data-v3.csv`) dan set ujian (`ujian/`)
 - fungsi cleaning, model router kata dan huruf, serta ensemble-nya
-- dataset, set ujian, notebook, dan kalkulator model ahli untuk empat materi Aljabar dan Fungsi; dataset dan ujian Persamaan kuadrat; notebook Eksponen
+- dataset, set ujian, notebook, dan kalkulator model ahli untuk empat materi Aljabar dan Fungsi; dataset, ujian, dan notebook Persamaan kuadrat
 - TODO: model ahli lainnya dan aplikasi
 
 ## Pengungkapan penggunaan AI

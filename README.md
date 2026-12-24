@@ -18,21 +18,23 @@ All models are small neural networks trained from scratch with Keras. No externa
 question ──► cleaning ──► router (which topic?) ──► expert model for that topic ──► step-by-step explanation
 ```
 
-1. **Router** (done): reads the question and picks 1 of 16 SAT math topics.
+1. **Router** (done): reads the question and picks the SAT math topic it belongs to.
 2. **Expert models** (in progress): one model per topic that writes the explanation. Five topics are trained so far (see the table of topic status below).
 3. **App** (planned): a web page where students type a question.
 
-### The 16 topics
+### The 15 topics
 
 | Algebra | Advanced math | Problem solving & data | Geometry |
 |---|---|---|---|
 | Linear equations | Functions | Ratios and rates | Geometry: angles |
 | Linear inequalities | Quadratics | Percent | Geometry: similar triangles |
-| Systems of equations | Exponents | Statistics | Geometry: area and perimeter |
+| Systems of equations | | Statistics | Geometry: area and perimeter |
 | Slope and lines | | Probability | Geometry: circles |
 | | | | Geometry: right triangles |
 
 ### Router
+
+The saved router models and `master-data-v3.csv` still have 16 labels: the 15 topics above plus one that is no longer part of the project.
 
 The router is an ensemble of two classifiers. Both use the same recipe (TF-IDF → Dense 128 → softmax, dropout, L2, label smoothing), but they read the question differently:
 
@@ -41,7 +43,7 @@ The router is an ensemble of two classifiers. Both use the same recipe (TF-IDF �
 
 The final prediction is the average of the two models' probabilities.
 
-Before training, every question is cleaned: lowercase, symbols such as `²`, `≥`, `√`, `π`, `°` are turned into text, and every number becomes `0` (except exponents), so the router learns the wording of a topic and not specific numbers.
+Before training, every question is cleaned: lowercase, symbols such as `²`, `≥`, `√`, `π`, `°` are turned into text, and every number becomes `0` (except powers such as `^2`), so the router learns the wording of a topic and not specific numbers.
 
 Results:
 
@@ -64,8 +66,7 @@ Each topic has its own small character-level Transformer (4 blocks, 128 dimensio
 | Systems of equations | 50,000 questions | trained | 83/100 (first version: 36) |
 | Slope and lines | 50,000 questions | trained | 93/100 (first version: 72) |
 | Functions | 50,000 questions | trained | 91/100 |
-| Quadratics | 50,000 rows without explanations | not trained yet | - |
-| Exponents | none yet (notebook only) | not trained yet | - |
+| Quadratics | 31,008 rows without explanations | not trained yet | - |
 | The other 9 topics | none yet | not started | - |
 
 For linear inequalities, systems of equations and slope and lines, the data was improved using mistakes on the same exam, so those scores are a little optimistic.
@@ -78,7 +79,7 @@ For linear inequalities, systems of equations and slope and lines, the data was 
 ai/
   datasets/
     master-data-v3.csv     router training data: 64,000 questions (question, topic, split)
-    <topic>.csv            expert training data: 50,000 questions per topic
+    <topic>.csv            expert training data: 50,000 questions per trained topic
                            (question, explanation, answer, subtype, template_id, split)
     ujian/ujian_<topic>.csv  one exam of 100 questions per topic (question, answer, subtype)
   ipynb/
@@ -123,7 +124,7 @@ Nothing in this repository was copied from that project. Everything here was bui
 
 - router dataset (`master-data-v3.csv`) and exam sets (`ujian/`)
 - cleaning function, word and character router models and their ensemble
-- expert datasets, exam sets, notebooks and calculator for the four Algebra topics and Functions; the Quadratics dataset and exam; the Exponents notebook
+- expert datasets, exam sets, notebooks and calculator for the four Algebra topics and Functions; the Quadratics dataset, exam and notebook
 - TODO: the other expert models and the app
 
 ## AI use disclosure
