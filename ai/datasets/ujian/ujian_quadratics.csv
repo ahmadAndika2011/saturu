@@ -68,9 +68,9 @@ Rewrite x^2 - 4x as a square minus a number.,(x - 2)^2 - 4,complete_square
 A quadratic x^2 + bx + c = 0 has the solutions 2 and 9. Write it.,x^2 - 11x + 18 = 0,build_equation
 Give x^2 + bx + c = 0 if its roots are -4 and 6.,x^2 - 2x - 24 = 0,build_equation
 "y = a(x - 1)^2 + 3 goes through (3, 11). How much is a?",2,build_equation
-Where does y = 4x^2 - 9x + 13 meet the y-axis? Give the y-value.,13,build_equation
+Where does y = 4x^2 - 9x + 13 meet the y-axis? Give the y-value.,13,evaluate_quadratic
 "A parabola has its vertex at (2, -5) and contains (4, 7). Find a in y = a(x - 2)^2 - 5.",3,build_equation
-"At x = 0, how high is the parabola y = 2(x - 3)^2 + 1?",19,build_equation
+"At x = 0, how high is the parabola y = 2(x - 3)^2 + 1?",19,evaluate_quadratic
 x^2 + 12x + c = 0 has just one real solution. What is c?,36,missing_constant
 x = 3 solves x^2 + kx - 15 = 0. How big is k?,2,missing_constant
 2 is a root of x^2 - 9x + c = 0. Work out c.,14,missing_constant
@@ -98,4 +98,4 @@ A ball's height is h(t) = -16t^2 + 64t + 5 feet after t seconds. When is it at i
 h(t) = -16t^2 + 32t + 48 is the height of a stone in feet. After how many seconds does it land?,3,word_motion
 "A toy rocket follows h(t) = -5t^2 + 30t + 2, in meters. How high does it get at most?",47,word_motion
 A diver's height in feet is h(t) = -16t^2 + 16t + 32. How high is the platform she jumps from?,32,word_motion
-A shop earns P(x) = -2x^2 + 80x - 300 dollars at a price of x dollars. Which price earns the most?,20,word_motion
+A shop earns P(x) = -2x^2 + 80x - 300 dollars at a price of x dollars. Which price earns the most?,20,word_optimization
