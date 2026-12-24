@@ -1,0 +1,101 @@
+question,answer,subtype
+x^6 * x^3 can be written as x to what power?,9,same_base
+"(x^8 * x^5)/x^4 = x^n, x > 0. How big is n?",9,same_base
+Shorten y^12/y^7 to one power.,y^5,same_base
+5^3 * 5^9 = 5^k. Which number is k?,12,same_base
+What single power of a equals a * a^4 * a^2?,a^7,same_base
+m^3/m^8 as one power of m is what?,m^(-5),same_base
+(x^3)^5 is x to the what?,15,power_of_power
+Make one power out of (y^4)^6.,y^24,power_of_power
+(m^2)^7 * m^3 = m^p. What does p equal?,17,power_of_power
+(2^5)^3 = 2^n. How much is n?,15,power_of_power
+"Raise a^6 to the 4th power, then divide by a^10. What is left?",a^14,power_of_power
+For which n is (x^n)^3 = x^21?,7,power_of_power
+What do I get if I square 5x^3?,25x^6,coefficient_power
+Multiply 4x^2 by 6x^5.,24x^7,coefficient_power
+18x^9 divided by 3x^4 is what?,6x^5,coefficient_power
+Get rid of the parentheses in (2y^4)^3.,8y^12,coefficient_power
+(-3x^5)^2 = ?,9x^10,coefficient_power
+Reduce 20a^6/(4a^2).,5a^4,coefficient_power
+(x^4 y^2)^3 without parentheses is what?,x^12 y^6,two_variables
+Divide x^9 y^6 by x^2 y^5.,x^7 y,two_variables
+Multiply x^3 y^4 and x^5 y.,x^8 y^5,two_variables
+Write (a^5 b^3)^2 with one exponent on each letter.,a^10 b^6,two_variables
+(3x^2 y^3)^2 equals which expression?,9x^4 y^6,two_variables
+What is left of (a^7 b^8)/(a^4 b^2) after simplifying?,a^3 b^6,two_variables
+4^(-2) as a fraction is what?,1/16,negative_zero
+What does 9^0 + 3^2 come to?,10,negative_zero
+6 * 7^0 = ?,6,negative_zero
+Calculate 2^(-1) + 2^0.,3/2,negative_zero
+(1/5)^(-2) is which whole number?,25,negative_zero
+Write x^(-6) with a positive exponent.,1/x^6,negative_zero
+What number is 3^4?,81,evaluate_power
+2^3 * 2^4 = ?,128,evaluate_power
+Work out 7^6/7^4 as a number.,49,evaluate_power
+How much is (-2)^5?,-32,evaluate_power
+5^2 + 4^3 gives what?,89,evaluate_power
+(3^2)^2 is what number?,81,evaluate_power
+64^(1/3) is what whole number?,4,rational_exponent_value
+How much is 27^(2/3)?,9,rational_exponent_value
+16^(3/4) = ?,8,rational_exponent_value
+25^(3/2) gives which number?,125,rational_exponent_value
+Compute 100^(-1/2).,1/10,rational_exponent_value
+How do you write the cube root of x^5 with an exponent?,x^(5/3),rational_exponent_rewrite
+x^(1/4) * x^(1/2) = x^k. What fraction is k?,3/4,rational_exponent_rewrite
+√(a^9) is a to which power?,9/2,rational_exponent_rewrite
+"Make y^(5/6)/y^(1/3) a single power, y > 0.",y^(1/2),rational_exponent_rewrite
+(x^(2/3))^6 is the same as which power of x?,x^4,rational_exponent_rewrite
+What is √196?,14,root_value
+Which number is the cube root of 125?,5,root_value
+The fourth root of 81 is what?,3,root_value
+√49 + √16 = ?,11,root_value
+Which positive number times itself gives 289?,17,root_value
+Put √50 in simplest form.,5√2,simplify_radical
+√108 = a√3. How much is a?,6,simplify_radical
+Reduce 4√18 as far as possible.,12√2,simplify_radical
+How would you simplify the square root of 96?,4√6,simplify_radical
+Pull the perfect square out of √45.,3√5,simplify_radical
+√8 + √18 = ?,5√2,combine_radicals
+Add 3√5 and 6√5.,9√5,combine_radicals
+√6 times √24 gives which whole number?,12,combine_radicals
+Subtract √12 from √75.,3√3,combine_radicals
+What is √5 * √10 in simplest radical form?,5√2,combine_radicals
+2^x = 64. What is x?,6,solve_exponential
+"If 3^(x + 1) = 81, then x is what?",3,solve_exponential
+5^(2x - 1) = 125. Get x.,2,solve_exponential
+For what x does 4^x equal 32?,5/2,solve_exponential
+Which x fits 9^x = 3^8?,4,solve_exponential
+"10^(x - 4) = 1000, so x = ?",7,solve_exponential
+√(x + 7) = 5. What is x?,18,solve_radical_equation
+"If √(3x - 2) = 4, which number is x?",6,solve_radical_equation
+√x - 3 = 6. Get x.,81,solve_radical_equation
+2√x = 14. How large is x?,49,solve_radical_equation
+The square root of 2x + 1 is 9. Which x makes that true?,40,solve_radical_equation
+√(5x) = 10. x = ?,20,solve_radical_equation
+2^x = 7. How much is 2^(x + 3)?,56,exponent_relation
+"If a^m = 5, what does a^(2m) equal?",25,exponent_relation
+3^x = 18. What is 3^(x - 2)?,2,exponent_relation
+x^a = 4 and x^b = 6. Then x^(a + b) is what?,24,exponent_relation
+5^n = 10. Tell me the value of 5^(n + 1).,50,exponent_relation
+b^x = 12 and b^y = 3. What do you get for b^(x - y)?,4,exponent_relation
+A colony of 40 ants doubles every month. How many ants are there after 4 months?,640,growth_value
+A video has 200 views and the number triples each day. How many views does it have after 3 days?,5400,growth_value
+"$1000 is put in a bank at 10% interest per year, compounded yearly. How much is there after 2 years?",1210,growth_value
+"Yeast cells double every 3 hours. If there are 50 now, how many will there be in 12 hours?",800,growth_value
+A town of 8000 people grows by 5% a year. What is its population 2 years later?,8820,growth_value
+N(t) = 60 * 2^t counts the bacteria after t hours. How many are there after 5 hours?,1920,growth_value
+A 160-gram sample has a half-life of 5 days. How many grams are left after 15 days?,20,decay_value
+A $20000 car loses 10% of its value every year. What is it worth after 2 years?,16200,decay_value
+Half of a medicine leaves the body every 4 hours. Someone takes 400 mg. How many mg remain after 8 hours?,100,decay_value
+"A lake has 6400 fish, and each year their number is cut in half. How many are left after 5 years?",200,decay_value
+What is left of 96 grams after 3 half-lives?,12,decay_value
+A savings account starts with $700 and earns 4% a year. Which expression shows the balance after t years?,700(1.04)^t,growth_expression
+A phone bought for $900 loses 30% of its value each year. Write its value after t years.,900(0.7)^t,growth_expression
+"There are 25 rabbits, and their number triples every year. What formula gives the number after t years?",25(3)^t,growth_expression
+A city with 50000 people grows 2% per year. Give an expression for its population in t years.,50000(1.02)^t,growth_expression
+$3500 is invested at 6% interest compounded annually. Which expression is its value after 8 years?,3500(1.06)^8,growth_expression
+P(t) = 300(1.07)^t models a population. By what percent does it grow each year?,7,growth_meaning
+V(t) = 15000(0.85)^t is the value of a truck after t years. How much was it worth when new?,15000,growth_meaning
+V(t) = 2400(0.9)^t gives a computer's value in dollars. What percent does it lose per year?,10,growth_meaning
+"In A(t) = 80(3)^t, what does the 80 tell you?",the starting value,growth_meaning
+B(t) = 500(1.2)^t. Is this growth or decay?,growth,growth_meaning
