@@ -16,7 +16,7 @@ You are given p(x) = 2x - 11 and h(x) = -x + 13. How much are p(0) and h(0) toge
 Describe the solutions of 2(2x + 7) ≥ 9x - 71. I need the steps.,Linear inequalities,train
 -6(k - 3) = 60. What is the value of -2k + 19?,Linear equations,train
 Let x - 36 ≤ -34. State the greatest possible value of 10x.,Linear inequalities,test
-"I think (8, 77) lies on y = 8x + 13. Is that right?",Slope and lines,train
+"I think (8, 77) lies on y = 8x + 13. Is that right?",,train
 Simon collected six times as many books as Tuan. The two collected 196 in all. How many books does Simon have?,Systems of equations,train
 The numbers u and v fit 7u + 3v = -89 with -6u + v = 37. Give v.,Systems of equations,train
 "Write the equation of the line through (4, -9) that is parallel to y = -6x + 5.",Slope and lines,test
