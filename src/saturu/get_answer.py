@@ -180,6 +180,6 @@ def full_answer(question):
     elif matery == "Slope and lines":
         answer = answer_calc(model_slope_and_lines, tok_slope_and_lines, question)
         return matery, answer
-    elif matery == "Systems of equations":
+    else:  # Systems of equations
         answer = answer_calc(model_systems_of_equations, tok_systems_of_equations, question)
         return matery, answer
