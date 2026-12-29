@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% set page = "docs" %}
+{% block title %}Saturu Docs{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/docs.css">{% endblock %}
+{% block content %}
+  <main class="docs">
+    <h1>About Saturu</h1>
+    <p>Saturu is a tutor for SAT Math. It does not just give you the answer: it gives you one technique at a time, and you work out each result yourself. It was built for Cosmo Hacks 2026 (Tech for Student &amp; Community Life).</p>
+
+    <section>
+      <h2>Focus topics</h2>
+      <ul>
+        <li><b>Functions</b><code>If g(x) = 3x + 10, what is g(12)?</code></li>
+        <li><b>Linear equations</b><code>If 12x - 18 = 30, what is the value of x?</code></li>
+        <li><b>Linear inequalities</b><code>Which values of x satisfy 6x - 30 &lt; 42?</code></li>
+        <li><b>Slope and lines</b><code>What is the slope of the line through (2, 3) and (6, 11)?</code></li>
+        <li><b>Systems of equations</b><code>If x + y = 10 and x - y = 4, what is x?</code></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How to use it</h2>
+      <ol>
+        <li>Open the <a href="/chat">chat</a> and type a question in English, up to 250 characters, without answer choices.</li>
+        <li>Read the technique and type the result that replaces the <code>?</code>.</li>
+        <li>Each question has its own number of techniques. After three wrong tries, Saturu shows that step's answer and moves on.</li>
+        <li>Inequalities can be typed as <code>x &lt;= 8</code> or "x is at most 8".</li>
+        <li>Press "New question" to leave a question early.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>How it works</h2>
+      <ol>
+        <li>A <b>router</b> model reads the question and picks one of the five topics.</li>
+        <li>The <b>expert</b> model of that topic writes a solution, one character at a time.</li>
+        <li>A <b>calculator</b> checks the arithmetic while the expert writes.</li>
+        <li>Saturu splits the solution into <b>techniques</b> and hides each result.</li>
+        <li>Numbers and inequalities are compared in code. Other typed answers are judged by <b>Qwen</b>.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Models and data</h2>
+      <p>The router and the five experts are small models trained from scratch with Keras on an NVIDIA Jetson Orin Nano. Each expert is a character-level Transformer with 4 blocks and about 853,000 parameters, trained on 50,000 questions for its topic.</p>
+      <p>Qwen (qwen2.5-coder 1.5B) is a pretrained model. It runs on the same Jetson and only checks some typed answers; it does not write solutions. No external AI API is used.</p>
+    </section>
+
+    <section>
+      <h2>Exam scores</h2>
+      <p>Each expert was tested on separate exam questions that were not used for training.</p>
+      <ul>
+        <li><b>Linear equations</b> 160 of 200</li>
+        <li><b>Linear inequalities</b> 86 of 100</li>
+        <li><b>Systems of equations</b> 83 of 100</li>
+        <li><b>Slope and lines</b> 93 of 100</li>
+        <li><b>Functions</b> 91 of 100</li>
+      </ul>
+      <p>For inequalities, systems and slope, the training data was improved using mistakes on the same exam, so those scores are a little optimistic.</p>
+    </section>
+
+    <section>
+      <h2>Limits</h2>
+      <ul>
+        <li>Only the five topics above. A question from another topic is still sent to one of them.</li>
+        <li>Saturu can be wrong, especially on word problems. Check the result if it looks strange.</li>
+      </ul>
+    </section>
+  </main>
+{% endblock %}
