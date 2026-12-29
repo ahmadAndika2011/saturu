@@ -13,3 +13,6 @@
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .again{align-self:flex-end;background:var(--pill-dark);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px}
 .again[hidden]{display:none}
+/* Scrolls as before, without the scrollbar. */
+.messages{scrollbar-width:none}
+.messages::-webkit-scrollbar{display:none}
