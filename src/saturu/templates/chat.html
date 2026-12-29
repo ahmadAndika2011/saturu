@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% set page = "chat" %}
+{% block title %}Saturu Chat{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/chat.css">{% endblock %}
+{% block content %}
+  <main class="chat">
+    <div class="messages" id="messages" aria-live="polite">
+      <div class="msg bot">Ask me a SAT Math question about functions, linear equations, linear inequalities, slope and lines, or systems of equations.</div>
+    </div>
+    <form class="composer" id="composer">
+      <textarea id="question" rows="1" maxlength="250" placeholder="Type your question..." aria-label="Question" required></textarea>
+      <button class="send" id="send" type="submit" aria-label="Send"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i><span class="sr">Send</span></button>
+    </form>
+  </main>
+{% endblock %}
+{% block scripts %}<script src="/static/js/chat.js"></script>{% endblock %}

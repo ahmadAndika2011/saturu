@@ -1,7 +1,14 @@
 import pickle
+import sys
+from pathlib import Path
+
 import numpy as np
 import tensorflow as tf
 from tensorflow import keras
+
+# Paths from this file, so the server works from any folder.
+AI_DIR = Path(__file__).resolve().parents[2] / "ai"
+sys.path.append(str(AI_DIR / "ipynb"))  # for calculator.py
 
 class TokenAndPosition(keras.layers.Layer):
     def __init__(self, vocab_size, max_len, d_model, **kwargs):
@@ -46,7 +53,7 @@ def answer(model, question):
 ######################################################################################################################################################## 
 
 model_router = keras.models.load_model(
-    "../models/router_char_dense.keras",
+    AI_DIR / "models/router_char_dense.keras",
     custom_objects={"TokenAndPosition": TokenAndPosition, "TransformerBlock": TransformerBlock},
     compile=False,
 )
@@ -66,9 +73,9 @@ def cleaning(s):
     s = re.sub(r"([^a-z0-9\s])", r" \1 ", s)
     return re.sub(r"\s+", " ", s).strip()
 
-with open("../pickle/router_char_tfidf.pkl", "rb") as f:
+with open(AI_DIR / "pickle/router_char_tfidf.pkl", "rb") as f:
     saved = pickle.load(f)
-with open("../pickle/router_tfidf.pkl", "rb") as f:
+with open(AI_DIR / "pickle/router_tfidf.pkl", "rb") as f:
     topics = pickle.load(f)["topics"]
 
 tfidf_char = keras.layers.TextVectorization(
@@ -84,36 +91,43 @@ def route(question):
 ######################################################################################################################################################## 
 
 model_functions = keras.models.load_model(
-    "../models/expert_functions.keras",
+    AI_DIR / "models/expert_functions.keras",
     custom_objects={"TokenAndPosition": TokenAndPosition, "TransformerBlock": TransformerBlock},
     compile=False,
 )
 
 model_linear_equations = keras.models.load_model(
-    "../models/expert_linear_equations_v3.keras",
+    AI_DIR / "models/expert_linear_equations_v3.keras",
     custom_objects={"TokenAndPosition": TokenAndPosition, "TransformerBlock": TransformerBlock},
     compile=False,
 )
 
 model_linear_inequalities = keras.models.load_model(
-    "../models/expert_linear_inequalities.keras",
+    AI_DIR / "models/expert_linear_inequalities.keras",
     custom_objects={"TokenAndPosition": TokenAndPosition, "TransformerBlock": TransformerBlock},
     compile=False,
 )
 
 model_slope_and_lines = keras.models.load_model(
-    "../models/expert_slope_and_lines.keras",
+    AI_DIR / "models/expert_slope_and_lines.keras",
     custom_objects={"TokenAndPosition": TokenAndPosition, "TransformerBlock": TransformerBlock},
     compile=False,
 )
 
 model_systems_of_equations = keras.models.load_model(
-    "../models/expert_systems_of_equations.keras",
+    AI_DIR / "models/expert_systems_of_equations.keras",
     custom_objects={"TokenAndPosition": TokenAndPosition, "TransformerBlock": TransformerBlock},
     compile=False,
 )
 
 from calculator import koreksi
+
+# Compiled once per expert: the same result as model(x), many times faster.
+predictors = {
+    m: tf.function(lambda x, m=m: m(x, training=False))
+    for m in (model_functions, model_linear_equations, model_linear_inequalities,
+              model_slope_and_lines, model_systems_of_equations)
+}
 
 def answer_calc(model, tok, question):
     to_num = tok["char_to_num"]
@@ -124,7 +138,7 @@ def answer_calc(model, tok, question):
     while len(ids) < max_len:
         x = np.zeros((1, max_len), dtype="int32")
         x[0, :len(ids)] = ids
-        next_id = int(np.argmax(model(x, training=False)[0, len(ids) - 1]))
+        next_id = int(np.argmax(predictors[model](x)[0, len(ids) - 1]))
         if to_char.get(next_id, "~") == "~":
             break
         ids.append(next_id)
@@ -135,19 +149,19 @@ def answer_calc(model, tok, question):
             ids = [to_num[c] for c in question + "|" + text if c in to_num]
     return text
 
-with open("../pickle/expert_functions_tokenizer.pkl", "rb") as f:
+with open(AI_DIR / "pickle/expert_functions_tokenizer.pkl", "rb") as f:
     tok_functions = pickle.load(f)
 
-with open("../pickle/expert_linear_equations_tokenizer.pkl", "rb") as f:
+with open(AI_DIR / "pickle/expert_linear_equations_tokenizer.pkl", "rb") as f:
     tok_linear_equations = pickle.load(f)
 
-with open("../pickle/expert_linear_inequalities_tokenizer.pkl", "rb") as f:
+with open(AI_DIR / "pickle/expert_linear_inequalities_tokenizer.pkl", "rb") as f:
     tok_linear_inequalities = pickle.load(f)
 
-with open("../pickle/expert_slope_and_lines_tokenizer.pkl", "rb") as f:
+with open(AI_DIR / "pickle/expert_slope_and_lines_tokenizer.pkl", "rb") as f:
     tok_slope_and_lines = pickle.load(f)
 
-with open("../pickle/expert_systems_of_equations_tokenizer.pkl", "rb") as f:
+with open(AI_DIR / "pickle/expert_systems_of_equations_tokenizer.pkl", "rb") as f:
     tok_systems_of_equations = pickle.load(f)
 
 ######################################################################################################################################################## 

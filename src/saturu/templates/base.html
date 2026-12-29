@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Saturu{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DotGothic16&display=swap" rel="stylesheet">
+<link href="https://db.onlinewebfonts.com/c/8cb707a9b8a73f8a7403336b861c3074?family=BubbledotICG-FinePos" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="/static/css/home.css">
+{% block styles %}{% endblock %}
+</head>
+<body>
+<div class="bg">
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260809_012548_ef22562c-c0ae-4816-ad9d-f8922af4e6a7.mp4" type="video/mp4">
+  </video>
+</div>
+<div class="page">
+  <header class="header">
+    <a class="logo" href="/" aria-label="Home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#000" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17c1-6 6-9 12-8 3 .5 5 2 6 4"/><path d="M31 23c-1 6-6 9-12 8-3-.5-5-2-6-4"/><path d="M14 20h12"/></g><path d="M25 8l5 5-7 1zM15 32l-5-5 7-1z" fill="#000"/></svg>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/"{% if page == "home" %} class="active"{% endif %}>Home</a><a href="/chat"{% if page == "chat" %} class="active"{% endif %}>Chat</a><a href="https://github.com/ahmadAndika2011/saturu">GitHub</a>
+    </nav>
+    <a class="signin" href="/chat">Open chat</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  </header>
+  <div class="overlay" id="overlay" hidden></div>
+  <div class="menu" id="menu" hidden>
+    <nav class="mlinks"><a href="/"{% if page == "home" %} class="active"{% endif %}>Home</a><a href="/chat"{% if page == "chat" %} class="active"{% endif %}>Chat</a><a href="https://github.com/ahmadAndika2011/saturu">GitHub</a></nav>
+    <a class="signin" href="/chat">Open chat</a>
+  </div>
+
+  {% block content %}{% endblock %}
+</div>
+<script src="/static/js/home.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
