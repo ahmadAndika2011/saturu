@@ -11,3 +11,5 @@ router.include_router(chat_router)
 #? API
 from saturu.api.routes.ask import router as ask_router
 router.include_router(ask_router)
+from saturu.api.routes.check import router as check_router
+router.include_router(check_router)
