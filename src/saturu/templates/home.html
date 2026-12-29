@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set page = "home" %}
+{% block content %}
+  <main class="hero">
+    <div class="trust anim" style="--d:.05s">
+      <span class="av a1"><i class="fa-solid fa-calculator"></i></span>
+      <span class="av a2"><i class="fa-solid fa-square-root-variable"></i></span>
+      <span class="av a3"><i class="fa-solid fa-chart-line"></i></span>
+      <span class="pill">Built for SAT Math students</span>
+    </div>
+    <h1 class="headline"><span>SAT Math</span><span>Solved Step By Step</span></h1>
+    <p class="sub anim" style="--d:.28s">Type a question. Saturu picks the topic and writes out the solution with its own small models, trained from scratch.</p>
+    <a class="cta anim" style="--d:.4s" href="/chat">Get Started</a>
+  </main>
+
+  <footer class="stats" id="stats">
+    <div class="stat anim" style="--d:.5s"><div class="ico">&lt;</div><div class="val" data-t="5" data-s="" data-d="0">0</div><div class="lbl">Math Topics</div></div>
+    <div class="stat anim" style="--d:.58s"><div class="ico">%</div><div class="val" data-t="6" data-s="" data-d="0">0</div><div class="lbl">Models Working Together</div></div>
+    <div class="stat anim" style="--d:.66s"><div class="ico">*</div><div class="val" data-t="853" data-s="K" data-d="0">0K</div><div class="lbl">Parameters per Expert</div></div>
+    <div class="stat anim" style="--d:.74s"><div class="ico">#</div><div class="val" data-t="0" data-s="" data-d="0">0</div><div class="lbl">External AI APIs</div></div>
+  </footer>
+{% endblock %}
