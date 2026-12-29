@@ -92,3 +92,7 @@ button{font:inherit;border:0;cursor:pointer}
   .headline span{opacity:1;transform:none}
 }
 body.menu-open{overflow:hidden}
+
+/* The mobile menu stays above the page content. */
+.overlay{z-index:10}
+.menu{z-index:11}
