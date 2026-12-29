@@ -19,6 +19,12 @@ NUM = r"\(*-?\d+(?:\.\d+)?\)*"
 # "30 + 18 = 48": the group is the result the student has to find.
 CALC = re.compile(rf"{NUM}(?:\s*[-+*/]\s*{NUM})+\s*[=<>≤≥]\s*(-?\d+(?:\.\d+)?(?:/\d+)?)")
 
+# Longest phrases first.
+SIGN_WORDS = [("less than or equal to", "<="), ("greater than or equal to", ">="),
+              ("more than or equal to", ">="), ("no more than", "<="), ("no less than", ">="),
+              ("at most", "<="), ("at least", ">="), ("less than", "<"),
+              ("greater than", ">"), ("more than", ">")]
+
 sessions = {}
 
 
@@ -70,6 +76,25 @@ def number(text):
         return None
 
 
+def inequality(text):
+    """Read "x <= 8", "8 >= x" or "x is at most 8" the same way. None if it is not one."""
+    text = text.lower()
+    for words, sign in SIGN_WORDS:
+        text = text.replace(words, sign)
+    text = normalize(re.sub(r"\bis\b", "", text)).replace("=<", "<=").replace("=>", ">=")
+    parts = re.split(r"(<=|>=|<|>)", text)
+    if len(parts) not in (3, 5):
+        return None
+    found = set()
+    for left, sign, right in zip(parts[::2], parts[1::2], parts[2::2]):
+        if number(left) is not None:  # 8 >= x is x <= 8
+            left, sign, right = right, sign.translate(str.maketrans("<>", "><")), left
+        if not re.fullmatch("[a-z]", left) or number(right) is None:
+            return None
+        found.add((left, sign, number(right)))
+    return found
+
+
 def qwen_says_same(expected, given):
     body = {
         "model": QWEN_MODEL,
@@ -94,6 +119,10 @@ def is_same(expected, given):
     expected_text, given_text = normalize(expected), normalize(given)
     if expected_text == given_text:
         return True
+    # Inequalities are compared here: Qwen mixes up < and <=.
+    expected_range = inequality(expected)
+    if expected_range is not None:
+        return inequality(given) == expected_range
     expected_number = number(expected_text)
     if expected_number is not None:
         # "x = 4" means 4. Numbers are compared exactly, a small model can get them wrong.
